@@ -1,3 +1,8 @@
+/*
+ * Phone first: the base rules suit the narrowest screen, and min-width media
+ * queries add to them for wider ones. See "Responsive design" in specs/tech.md.
+ */
+
 :root {
   --color-background: #f7faf9;
   --color-text: #1d2b29;
@@ -6,6 +11,8 @@
   --color-on-accent: #ffffff;
   --color-border: #cfdcd9;
   --font-body: system-ui, sans-serif;
+  --space-section: 2rem;
+  --touch-target: 2.75rem;
   --page-width: 60rem;
   --page-gutter: max(1.25rem, (100% - var(--page-width)) / 2);
 }
@@ -23,6 +30,14 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
   line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
 }
 
 a {
@@ -36,16 +51,19 @@ a {
 
 h1 {
   margin: 0 0 0.5rem;
-  font-size: clamp(2rem, 6vw, 3rem);
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
   line-height: 1.15;
 }
 
 .site-header {
-  padding: 1rem var(--page-gutter);
+  padding: 0.5rem var(--page-gutter);
   background: var(--color-accent);
 }
 
 .site-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
   color: var(--color-on-accent);
   font-size: 1.25rem;
   font-weight: 700;
@@ -54,7 +72,7 @@ h1 {
 
 .site-main {
   flex: 1;
-  padding: 3rem var(--page-gutter);
+  padding: var(--space-section) var(--page-gutter);
 }
 
 .site-footer {
@@ -66,4 +84,11 @@ h1 {
 
 .site-footer p {
   margin: 0;
+}
+
+/* Tablets and wider */
+@media (min-width: 48rem) {
+  :root {
+    --space-section: 3rem;
+  }
 }

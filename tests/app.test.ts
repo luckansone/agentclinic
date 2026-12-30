@@ -52,3 +52,13 @@ test("the stylesheet is served as CSS", async () => {
   expect(response.headers.get("content-type")).toContain("text/css");
   expect(await response.text()).toContain(":root");
 });
+
+test("the stylesheet is phone first: media queries only widen", async () => {
+  const css = await (await app.request("/styles.css")).text();
+  const widthQueries = css.match(/@media[^{]*width[^{]*/g) ?? [];
+
+  expect(widthQueries.length).toBeGreaterThan(0);
+  for (const query of widthQueries) {
+    expect(query.trim()).toMatch(/^@media \(min-width: [\d.]+rem\)$/);
+  }
+});
