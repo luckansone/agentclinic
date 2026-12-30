@@ -1,9 +1,17 @@
 import { clinicName } from "../clinic.js";
+import { Navigation } from "./navigation.js";
 
-export function Header() {
+type HeaderProps = {
+  currentPath?: string;
+};
+
+export function Header({ currentPath }: HeaderProps) {
   return (
     <header class="site-header">
-      <a href="/">{clinicName}</a>
+      <div class="container">
+        <a href="/">{clinicName}</a>
+        <Navigation currentPath={currentPath} />
+      </div>
     </header>
   );
 }

@@ -24,7 +24,7 @@ How to build what is in the [requirements](requirements.md). Do the groups in or
 2. Rename `src/app.ts` to `src/app.tsx`, remove the startup message, and create and export the Hono app.
 3. Add the `/` route. It returns a complete HTML page: doctype, page language, character set, viewport, title, and a `main` holding the name and the mission line.
 4. Change `src/index.ts` to start the server on port 3000, then open `/` in a browser to see the page.
-5. Stop there: no stylesheet, navigation, images or further copy. Keep the markup in `app.tsx` for now; group 7 moves it into a layout. The full home page arrives in phase 3.
+5. Stop there: no stylesheet, navigation, images or further copy. Keep the markup in `app.tsx` for now; group 7 moves it into a layout. The home page's introduction arrives in phase 6.
 
 ## 4. Not-found page and health check
 

@@ -28,20 +28,20 @@ The premise is a joke; the product is not. Ailments and therapies can be funny (
 
 | Stakeholder | Need | How we meet it |
 | --- | --- | --- |
-| Mary, engineering | A reliable site on a popular TypeScript stack, with a dashboard for agents and staff | Tested, server-side TypeScript; a view for each role |
+| Mary, engineering | A reliable site on a popular TypeScript stack, with a dashboard for agents and staff | Tested, server-side TypeScript; a dashboard for staff and a page for each agent |
 | Susan, product | Agents, ailments, therapies and appointment booking | These four are the core of the product |
 | Steve, marketing | An attractive site that works well in a modern browser | A responsive design for phones, tablets and desktops; a basic shared style from the first phase, and the clinic's own style from the second |
 
 ## The first version is a success when
 
 - An agent can go from the home page to a booked appointment without help.
-- Two agents can never hold the same appointment slot.
+- Two agents can never book the same therapist at the same time.
 - Staff can see and manage every upcoming appointment in one place.
 - The site is responsive: every page looks good and every task can be finished on a phone, a tablet and a desktop.
 
 ## Not in the first version
 
-- Accounts, passwords or real permissions. A simple role switch stands in for them, so this version must not be put online for real users.
+- Accounts, passwords or real permissions. Anyone can open every page and act as any agent or as staff, so this version must not be put online for real users.
 - An API for agents to book without a browser.
 - Payments, email or other notifications.
 - Real medical or personal data. All data is made up.

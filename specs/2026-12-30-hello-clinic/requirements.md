@@ -35,7 +35,7 @@ Opening `/` in a browser shows a page with the clinic's name, served by Hono on 
 ### Responsive design
 
 - Both pages follow [Responsive design](../tech.md#responsive-design) and work from 320 px wide upward.
-- Spacing and heading size grow with the screen, and content stops widening at 60rem.
+- Spacing and heading size grow with the screen, and content stops widening at 60rem. (Phase 2 [replaced this limit](../2026-12-30-shared-layout/requirements.md#decisions).)
 - Long words and wide images never make the page scroll sideways.
 - The header link is at least 44 px high.
 
@@ -59,8 +59,8 @@ Opening `/` in a browser shows a page with the clinic's name, served by Hono on 
 ## Out of scope
 
 - Navigation, and the clinic's final colours and type: phase 2.
-- The full home page copy: phase 3.
-- The database: phase 4.
+- The home page's introduction: phase 6.
+- The database: phase 2.
 - Hosting, continuous integration and graceful shutdown: not planned yet.
 
 ## Decisions
@@ -68,7 +68,7 @@ Opening `/` in a browser shows a page with the clinic's name, served by Hono on 
 | Decision | Reason |
 | --- | --- |
 | The displayed name is "AgentClinic" | It is the spelling used in the README and the mission. The package name stays `agentclinic`. |
-| The page includes the mission line | The page says what the place is, without starting on phase 3's copy. |
+| The page includes the mission line | The page says what the place is, without starting on the introduction. |
 | The 404 page is part of this phase | tech.md asks every phase to test what happens when input is wrong. |
 | The health check is included now | Chosen for this phase, although hosting is not planned yet. |
 | The layout and stylesheet are included now | Requested after the first six task groups were finished. Phase 2 builds on them. |

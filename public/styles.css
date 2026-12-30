@@ -1,82 +1,347 @@
 /*
+ * Our own styles, loaded after Pico CSS: only what Pico does not do.
+ *
  * Phone first: the base rules suit the narrowest screen, and min-width media
  * queries add to them for wider ones. See "Responsive design" in specs/tech.md.
  */
 
-:root {
-  --color-background: #f7faf9;
-  --color-text: #1d2b29;
-  --color-muted: #4d5f5c;
-  --color-accent: #0b6158;
-  --color-on-accent: #ffffff;
-  --color-border: #cfdcd9;
-  --font-body: system-ui, sans-serif;
+/* Pico sets its colours on a selector that beats a plain :root, so match it. */
+:root[data-theme="light"] {
+  --color-background: #fbf7f0;
+  --color-text: #1f2b2b;
+  --color-muted: #566261;
+  --color-teal: #0f4c4a;
+  --color-teal-dark: #0a3735;
+  --color-on-teal: #fffdf9;
+  --color-coral: #f08a72; /* Too light for text: markers and decoration only. */
+  --color-border: #e3dccf;
+  --color-card: #fffdf9;
+  --color-error: #9b2c1f;
+  --focus-color: var(--color-teal);
+
+  --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
   --space-section: 2rem;
   --touch-target: 2.75rem;
-  --page-width: 60rem;
-  --page-gutter: max(1.25rem, (100% - var(--page-width)) / 2);
+
+  --pico-font-family: var(--font-body);
+  --pico-background-color: var(--color-background);
+  --pico-color: var(--color-text);
+  --pico-muted-color: var(--color-muted);
+  --pico-muted-border-color: var(--color-border);
+  --pico-text-selection-color: rgb(240 138 114 / 35%);
+
+  --pico-h1-color: var(--color-teal);
+  --pico-h2-color: var(--color-teal);
+  --pico-h3-color: var(--color-teal);
+  --pico-h4-color: var(--color-teal);
+  --pico-h5-color: var(--color-teal);
+  --pico-h6-color: var(--color-teal);
+
+  --pico-primary: var(--color-teal);
+  --pico-primary-background: var(--color-teal);
+  --pico-primary-underline: rgb(15 76 74 / 50%);
+  --pico-primary-hover: var(--color-teal-dark);
+  --pico-primary-hover-background: var(--color-teal-dark);
+  --pico-primary-focus: rgb(15 76 74 / 35%);
+  --pico-primary-inverse: var(--color-on-teal);
+
+  --pico-secondary: var(--color-muted);
+  --pico-secondary-background: var(--color-muted);
+  --pico-secondary-hover: var(--color-text);
+  --pico-secondary-hover-background: var(--color-text);
+  --pico-secondary-focus: transparent;
+  --pico-secondary-inverse: var(--color-on-teal);
+
+  --pico-form-element-color: var(--color-text);
+  --pico-form-element-background-color: var(--color-card);
+  --pico-form-element-active-background-color: var(--color-card);
+  --pico-form-element-border-color: var(--color-muted);
+
+  --pico-card-background-color: var(--color-card);
+  --pico-card-box-shadow: 0 0 0 1px var(--color-border);
 }
 
-* {
-  box-sizing: border-box;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.site-header .container > a {
+  font-family: var(--font-heading);
 }
 
 body {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  margin: 0;
-  background: var(--color-background);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  line-height: 1.6;
   overflow-wrap: break-word;
 }
 
-img,
-svg,
-video {
-  max-width: 100%;
-  height: auto;
-}
-
-a {
-  color: var(--color-accent);
-}
-
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--focus-color);
   outline-offset: 3px;
 }
 
-h1 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
-  line-height: 1.15;
+.site-header {
+  --focus-color: var(--color-on-teal);
+
+  /* Links here sit on teal, whether plain, hovered or current. */
+  --pico-primary: var(--color-on-teal);
+  --pico-primary-hover: var(--color-on-teal);
+  --pico-primary-underline: var(--color-on-teal);
+  --pico-primary-focus: transparent;
+
+  padding-block: 0.5rem;
+  background: var(--color-teal);
 }
 
-.site-header {
-  padding: 0.5rem var(--page-gutter);
-  background: var(--color-accent);
+.site-header .container {
+  display: flex;
+  flex-direction: column;
 }
 
 .site-header a {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
-  color: var(--color-on-accent);
+  text-decoration: none;
+}
+
+.site-header .container > a {
+  align-self: start;
   font-size: 1.25rem;
   font-weight: 700;
-  text-decoration: none;
+}
+
+/* Pico keeps navigation on one line, with negative margins around it. */
+.site-header nav ul {
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  margin: 0;
+}
+
+.site-header nav li {
+  padding: 0;
+}
+
+.site-header nav a {
+  margin: 0;
+  padding: 0 0 3px; /* Room for the bar. */
+  border-radius: 0;
+}
+
+.site-header nav a:hover {
+  padding-bottom: 0;
+  border-bottom: 3px solid currentColor;
+}
+
+.site-header nav a[aria-current] {
+  padding-bottom: 0;
+  border-bottom: 3px solid var(--color-coral);
+  font-weight: 700;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  left: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding-inline: 1rem;
+  background: var(--color-background);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  background: var(--color-background);
+  outline-offset: -6px; /* Inside the pale box, where it can be seen. */
+  transform: none;
 }
 
 .site-main {
   flex: 1;
-  padding: var(--space-section) var(--page-gutter);
+  padding-block: var(--space-section);
+}
+
+/* Only the skip link focuses the main area, so an outline would add nothing. */
+.site-main:focus {
+  outline: none;
+}
+
+/* Tables and grids may use the full width, but long lines are hard to read. */
+.site-main :is(p, li) {
+  max-width: 65ch;
+}
+
+/* As many columns as fit, and one on a phone. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+
+.cards article {
+  margin: 0;
+}
+
+.cards article > :last-child {
+  margin-bottom: 0;
+}
+
+/* The card that a link on another page led to. */
+.cards article:target {
+  outline: 3px solid var(--color-teal);
+}
+
+.site-main h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.35rem;
+}
+
+.cards h2 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+}
+
+.site-main :is(section, .appointments) {
+  margin-bottom: var(--space-section);
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0 0 0.75rem;
+}
+
+.error-message {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--color-error);
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.narrow {
+  max-width: 32rem;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.times label {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  min-height: var(--touch-target);
+  margin: 0;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--pico-border-radius);
+  background: var(--color-card);
+}
+
+.times label:has(:checked) {
+  border-color: var(--color-teal);
+  box-shadow: inset 0 0 0 2px var(--color-teal);
+  font-weight: 700;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+  margin-bottom: var(--space-section);
+}
+
+.counts div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--pico-border-radius);
+  background: var(--color-card);
+}
+
+.counts dd {
+  margin: 0;
+  color: var(--color-teal);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* On a phone each appointment is a card, so its buttons stay in sight. */
+.appointments,
+.appointments tbody,
+.appointments tr {
+  display: block;
+}
+
+.appointments thead {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.appointments tr {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--pico-border-radius);
+  background: var(--color-card);
+}
+
+.appointments td {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+}
+
+.appointments td::before {
+  content: attr(data-label);
+  font-weight: 700;
+}
+
+.appointments .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.appointments .actions::before {
+  content: none;
+}
+
+.appointments form,
+.appointments button {
+  margin: 0;
+}
+
+.appointments button {
+  min-height: var(--touch-target);
+  padding-block: 0.25rem;
 }
 
 .site-footer {
-  padding: 1rem var(--page-gutter);
+  padding-block: 1rem;
   border-top: 1px solid var(--color-border);
   color: var(--color-muted);
   font-size: 0.9rem;
@@ -84,11 +349,73 @@ h1 {
 
 .site-footer p {
   margin: 0;
+  color: inherit;
 }
 
 /* Tablets and wider */
 @media (min-width: 48rem) {
-  :root {
+  :root[data-theme="light"] {
     --space-section: 3rem;
+  }
+
+  .site-header .container {
+    flex-flow: row wrap;
+    column-gap: 2rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-header .container > a {
+    align-self: auto;
+  }
+
+  .appointments {
+    display: table;
+  }
+
+  .appointments thead {
+    position: static;
+    display: table-header-group;
+    clip-path: none;
+  }
+
+  .appointments tbody {
+    display: table-row-group;
+  }
+
+  .appointments tr {
+    display: table-row;
+    border: 0;
+  }
+
+  .appointments th {
+    padding: 0.5rem;
+  }
+
+  .appointments :is(td, .actions) {
+    display: table-cell;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .appointments td::before {
+    content: none;
+  }
+
+  .appointments .actions form {
+    display: inline-block;
+    margin: 0.25rem 0.5rem 0.25rem 0;
+  }
+}
+
+/* Browsers leave out the teal background, so light text would vanish. */
+@media print {
+  .site-header nav,
+  .skip-link {
+    display: none;
+  }
+
+  .site-header .container > a {
+    color: var(--color-teal);
   }
 }

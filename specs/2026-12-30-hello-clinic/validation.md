@@ -60,5 +60,5 @@ The startup tests run the source code. These checks confirm that the compiled se
 
 - [x] Nothing listed as out of scope has been added.
 - [x] The only new runtime dependencies are `hono` and `@hono/node-server`.
-- [x] `specs/tech.md` matches the code, and phase 1 is ticked in `specs/roadmap.md`.
+- [x] `specs/tech.md` matches the code, and phase 1 is marked done in `specs/roadmap.md`.
 - [x] Everything is committed on `phase-1-hello-clinic`, and the branch merges into `main` without conflicts.

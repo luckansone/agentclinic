@@ -16,6 +16,7 @@
     "validate": "npm run typecheck && npm test && npm run build"
   },
   "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.18",
     "typescript": "^7.1.2",
@@ -23,6 +24,8 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.2.0",
+    "@picocss/pico": "^2.1.1",
+    "better-sqlite3": "^13.2.0",
     "hono": "^5.0.7"
   }
 }
