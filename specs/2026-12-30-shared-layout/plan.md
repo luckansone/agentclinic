@@ -2,6 +2,8 @@
 
 How to build what is in the [requirements](requirements.md). Do the groups in order. Each one starts with failing Vitest tests and ends with `npm run validate` passing.
 
+**Status:** all seven groups are built. The project owner's checks and `/changelog` are still to do.
+
 **Before starting:** run `nvm use`, so that the work is done on Node.js 26.
 
 ## 1. Add Pico CSS

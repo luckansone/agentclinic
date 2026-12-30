@@ -7,12 +7,12 @@ A phase is done when its result works in the browser at every width in [Responsi
 ## Foundation
 
 - [x] **1. Hello, clinic.** Move to Node.js 26 and add Hono. Opening `/` shows a page with the clinic's name, in a basic layout with a header, footer and stylesheet.
-- [ ] **2. Shared layout.** Add navigation to the layout from phase 1, and replace its placeholder style with the clinic's colours and type. The navigation works on a phone without browser JavaScript.
+- [x] **2. Shared layout.** Add navigation to the layout from phase 1, and replace its placeholder style with the clinic's colours and type. The navigation works on a phone without browser JavaScript.
 - [ ] **3. Home page.** `/` explains what the clinic is, in its own voice, and looks good on a phone, a tablet and a desktop.
 
 ## The clinic
 
-- [ ] **4. Agents, ailments and therapies, booking and staff dashboard.** An agent can go from finding a therapy to a booked appointment, and staff can manage the day. Build the parts in this order:
+- [ ] **4. Agents, ailments and therapies, booking and staff dashboard.** An agent can go from finding a therapy to a booked appointment, and staff can manage the day. Its pages replace the placeholders from phase 2. Build the parts in this order:
 
   **Agents**
 

@@ -8,7 +8,7 @@ test("the home page shows the clinic's name and mission line", async () => {
   expect(response.status).toBe(200);
   expect(response.headers.get("content-type")).toContain("text/html");
   expect(html).toMatch(/^<!DOCTYPE html>/i);
-  expect(html).toContain('<html lang="en">');
+  expect(html).toContain('<html lang="en" data-theme="light">');
   expect(html).toContain("<title>AgentClinic</title>");
   expect(html.match(/<h1/g)).toHaveLength(1);
   expect(html).toMatch(
@@ -42,7 +42,18 @@ test.each(["/", "/nope"])("%s uses the main layout", async (path) => {
     expect(html.match(new RegExp(`<${tag}[ >]`, "g"))).toHaveLength(1);
   }
   expect(html).toMatch(/<header.*<\/header><main.*<\/main><footer.*<\/footer>/s);
-  expect(html).toContain('<link rel="stylesheet" href="/styles.css"/>');
+  expect(html).toContain('<html lang="en" data-theme="light">');
+  expect(html).toContain(
+    '<link rel="stylesheet" href="/pico.min.css"/><link rel="stylesheet" href="/styles.css"/>',
+  );
+});
+
+test("Pico CSS is served by our own server", async () => {
+  const response = await app.request("/pico.min.css");
+
+  expect(response.status).toBe(200);
+  expect(response.headers.get("content-type")).toContain("text/css");
+  expect(await response.text()).toContain("Pico CSS");
 });
 
 test("the stylesheet is served as CSS", async () => {

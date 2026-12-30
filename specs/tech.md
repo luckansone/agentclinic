@@ -32,6 +32,8 @@ Express is used even more, but it needs separate packages for types and template
 
 It is installed from npm as `@picocss/pico` and sent by our own server, never from another site. Our stylesheet loads after it and sets the clinic's look through Pico's `--pico-*` custom properties. Before writing a new rule, check whether Pico already covers it.
 
+The clinic's coral is too light for text. Use it only as a marker on teal, or as decoration. A test checks the contrast of every text colour.
+
 ## Structure
 
 This is the target. Folders appear when a phase first needs them.
@@ -41,9 +43,10 @@ src/
   index.ts       starts the server
   app.tsx        creates the Hono app and connects the routes
   clinic.ts      the clinic's name, shared by all pages
+  sections.ts    the clinic's sections, used by the navigation and their pages
   port.ts        reads and checks the PORT setting
   routes/        one file per area: agents, ailments, therapies, appointments, dashboard
-  views/         layout, header, main, footer and other shared page components
+  views/         layout, header, navigation, main, footer and other shared page components
   db/            connection, migrations, sample data and queries
 public/          our own stylesheet and images
 tests/           Vitest tests
