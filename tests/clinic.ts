@@ -10,10 +10,17 @@ export function createClinic({ now = testTime, sampleData = true } = {}) {
   const db = openDatabase(":memory:");
   if (sampleData) addSampleData(db, now);
   const clock = { now };
-  const app = createApp({ db, now: () => clock.now });
+  const log: string[] = [];
+  const app = createApp({
+    db,
+    now: () => clock.now,
+    log: (line) => log.push(line),
+  });
   return {
     db,
     app,
+    /** Every line the server has logged. */
+    log,
     /** Moves the clinic's clock. */
     setTime: (time: string) => {
       clock.now = new Date(time);

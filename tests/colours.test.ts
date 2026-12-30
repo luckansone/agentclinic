@@ -70,6 +70,8 @@ describe("text has a contrast of at least 4.5 to 1", () => {
       page["--pico-form-element-color"],
       page["--pico-form-element-background-color"],
     ],
+    ["success messages", styles(".success-message").color, pageBackground],
+    ["messages at a field", styles(".field-error").color, pageBackground],
     ["error messages", styles(".error-message").color, pageBackground],
   ])("%s", (_, text, background) => {
     expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);

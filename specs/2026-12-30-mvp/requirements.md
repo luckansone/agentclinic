@@ -26,14 +26,14 @@ The first version is complete: a first-time visitor can book from the home page 
 
 ### Past appointments
 
-- Below the open appointments, the dashboard lists closed ones: `completed` or `cancelled`, the latest first, up to 20. They have no buttons.
+- Below the open appointments, the dashboard lists closed ones: `completed` or `cancelled`, up to 20, with no buttons. They are sorted by appointment time, the latest first, so a cancelled future appointment comes before older ones.
 
 ### Staff edit records
 
 - From the dashboard, staff can add and edit agents, ailments and therapies.
 - An agent has a name, model, current status and any number of ailments. An ailment has a name, description and any number of recommended therapies. A therapy has a name and description.
-- Every text field is required, without counting spaces at either end. Names have at most 60 characters, and other text at most 300. A name can be used only once per kind of record, ignoring upper and lower case.
-- Wrong input gives status 400 and shows the form again, with everything the person entered and a message at each wrong field.
+- Every text field is required, without counting spaces at either end. Names have at most 60 characters, and other text at most 300. A name can be used only once per kind of record, ignoring upper and lower case in any alphabet, and invisible characters.
+- Wrong input gives status 400, or 409 when the name is in use, and shows the form again, with everything the person entered and a message at each wrong field.
 - After saving, staff return to the dashboard, which confirms what was saved.
 - On these pages "Dashboard" is marked in the navigation.
 

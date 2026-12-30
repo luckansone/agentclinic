@@ -6,35 +6,35 @@ How to know that the MVP meets its [requirements](requirements.md) and can be me
 
 Run these on Node.js 26, starting from a clean install with `npm ci`.
 
-- [ ] `npm run validate` passes.
-- [ ] `npm run accessibility` finds no errors on any page, at 375 and 1280 px.
+- [x] `npm run validate` passes.
+- [x] `npm run accessibility` finds no errors on any page, at 375 and 1280 px.
 
 The Vitest tests cover:
 
-- [ ] Errors: the 500 page without technical details, a damaged form, a form that is too large, and `/health` with and without a working database.
-- [ ] Logging: one line per request, without queries or form contents.
-- [ ] Past appointments: only closed ones, in order, and at most 20.
-- [ ] Records: adding and editing agents, ailments and therapies, with their links.
-- [ ] Wrong input for every field of every form, with the entered values kept.
-- [ ] Names already in use, ignoring upper and lower case, and existing data after the new migration.
-- [ ] The reset: data replaced, old data kept after a failure, and a running server showing the new data.
-- [ ] The home page: one main button that leads to booking, and links to ailments and therapies.
+- [x] Errors: the 500 page without technical details, a damaged form, a form that is too large, and `/health` with and without a working database.
+- [x] Logging: one line per request, without queries or form contents.
+- [x] Past appointments: only closed ones, in order, and at most 20.
+- [x] Records: adding and editing agents, ailments and therapies, with their links.
+- [x] Wrong input for every field of every form, with the entered values kept.
+- [x] Names already in use, ignoring upper and lower case, and existing data after the new migration.
+- [x] The reset: data replaced, old data kept after a failure, and a running server showing the new data.
+- [x] The home page: one main button that leads to booking, and links to ailments and therapies.
 
 ## 2. In the browser
 
-Check every page, using the built server and a temporary database. Note the date and browser version here.
+Check every page, using the built server and a temporary database. Checked on 2026-12-30 in headless Chrome 159. High contrast was only emulated there, on one page, so that box waits for a real test.
 
-- [ ] Each page fits at 320, 375, 768, 1280 and 1920 px, without sideways scrolling of the page.
-- [ ] Buttons, fields and choices are at least 44 px high.
-- [ ] Booking from the home page, and adding and editing a record, work with only a keyboard, and focus is always visible.
-- [ ] Each page has one `h1`, headings in order, and labelled fields. Messages are linked to their fields.
+- [x] Each page fits at 320, 375, 768, 1280 and 1920 px, without sideways scrolling of the page.
+- [x] Buttons, fields and choices are at least 44 px high.
+- [x] Booking from the home page, and adding and editing a record, work with only a keyboard, and focus is always visible.
+- [x] Each page has one `h1`, headings in order, and labelled fields. Messages are linked to their fields.
 - [ ] Pages stay readable in high-contrast mode, and with text enlarged to 200%.
-- [ ] The browser console shows no errors, apart from expected statuses and a missing `favicon.ico`.
+- [x] The browser console shows no errors, apart from expected statuses and a missing `favicon.ico`.
 
 ## 3. Independent review
 
-- [ ] Reviewers have gone through the whole branch from three perspectives: code and tests, design and accessibility, specs and product fit.
-- [ ] Every important finding is fixed. The rest are written down with a reason.
+- [x] Reviewers have gone through the whole branch from three perspectives: code and tests, design and accessibility, specs and product fit.
+- [x] Every important finding is fixed. The rest are written down with a reason, in the [plan](plan.md).
 
 ## 4. Checks by the project owner
 

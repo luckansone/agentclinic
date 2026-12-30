@@ -40,10 +40,38 @@ test("the counts cover agents, open appointments and their ailments", async () =
   expect(text).toContain("Ailments being treated 4");
 });
 
+/** The part of the page from this heading to the end of its table. */
+const table = (html: string, heading: string) =>
+  html.match(new RegExp(`<h2[^>]*>${heading}</h2>.*?</table>`, "s"))?.[0] ?? "";
+
+test("past appointments are the closed ones, the latest first, without buttons", async () => {
+  const cancelled = addAppointment("cancelled");
+  const { html } = await clinic.get("/dashboard");
+  const past = table(html, "Past appointments");
+
+  expect([...past.matchAll(/id="appointment-(\d+)"/g)].map(([, id]) => id)).toEqual(
+    [String(cancelled), "1"], // The first sample appointment is completed.
+  );
+  expect(past).toContain("Cancelled");
+  expect(past).toContain("Completed");
+  expect(past).not.toMatch(/<button|<form|Actions/);
+});
+
+test("at most 20 past appointments are listed", async () => {
+  for (let day = 1; day <= 25; day++) {
+    addAppointment("completed", `2026-11-${String(day).padStart(2, "0")}T09:00:00.000Z`);
+  }
+  const past = table((await clinic.get("/dashboard")).html, "Past appointments");
+
+  expect(past.match(/id="appointment-/g)).toHaveLength(20);
+  expect(past).toContain("2026-11-25");
+  expect(past).not.toContain("2026-11-06");
+});
+
 test("the table has only open appointments, in time order", async () => {
   const cancelled = addAppointment("cancelled");
   const completed = addAppointment("completed");
-  const { html } = await clinic.get("/dashboard");
+  const html = table((await clinic.get("/dashboard")).html, "Open appointments");
   const times = [...html.matchAll(/<time datetime="([^"]*)"/g)].map(([, t]) => t);
 
   expect(times).toHaveLength(4);
@@ -132,4 +160,14 @@ describe("changing the status", () => {
       expect(status).toBe(404);
     }
   });
+});
+
+test("enlarged text cannot make the appointments widen the page", async () => {
+  const { html } = await clinic.get("/dashboard");
+
+  for (const id of ["open-appointments", "past-appointments"]) {
+    expect(html).toMatch(
+      new RegExp(`<div class="table-scroll" role="region" aria-labelledby="${id}" tabindex="0"><table role="table"`),
+    );
+  }
 });

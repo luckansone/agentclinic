@@ -1,4 +1,5 @@
 import type { Database } from "./db/connection.js";
+import type { Log } from "./log.js";
 
 export const clinicName = "AgentClinic";
 
@@ -6,4 +7,5 @@ export const clinicName = "AgentClinic";
 export type Clinic = {
   db: Database;
   now: () => Date;
+  log: Log;
 };

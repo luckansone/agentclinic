@@ -9,7 +9,7 @@ export type Ailment = {
 export function listAilments(db: Database): Ailment[] {
   return db
     .prepare<[], Ailment>(
-      "SELECT id, name, description FROM ailments ORDER BY name",
+      "SELECT id, name, description FROM ailments ORDER BY name COLLATE NOCASE",
     )
     .all();
 }
@@ -22,7 +22,7 @@ export function listAilmentsOfAgent(db: Database, agentId: number): Ailment[] {
        FROM ailments
        JOIN agent_ailments ON agent_ailments.ailment_id = ailments.id
        WHERE agent_ailments.agent_id = ?
-       ORDER BY ailments.name`,
+       ORDER BY ailments.name COLLATE NOCASE`,
     )
     .all(agentId);
 }
@@ -38,7 +38,7 @@ export function listAilmentsForTherapy(
        FROM ailments
        JOIN ailment_therapies ON ailment_therapies.ailment_id = ailments.id
        WHERE ailment_therapies.therapy_id = ?
-       ORDER BY ailments.name`,
+       ORDER BY ailments.name COLLATE NOCASE`,
     )
     .all(therapyId);
 }

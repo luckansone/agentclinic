@@ -15,7 +15,12 @@ import { listTherapies, listTherapiesForAilment } from "../db/therapies.js";
 import { bookableDays, bookableTimes } from "../opening-hours.js";
 import { AgentNotFound } from "../views/agent-not-found.js";
 import { StartTime, StatusName } from "../views/appointment.js";
-import { type Choices, ChoicesPage, TimesPage } from "../views/booking-form.js";
+import {
+  type ChoiceErrors,
+  type Choices,
+  ChoicesPage,
+  TimesPage,
+} from "../views/booking-form.js";
 import { Layout } from "../views/layout.js";
 import { ErrorMessage } from "../views/message.js";
 
@@ -40,19 +45,18 @@ export function appointmentRoutes({ db, now }: Clinic) {
     if (therapy && therapist && day) {
       return { chosen, complete: { therapy, therapist, day } };
     }
-    const error = !therapy
-      ? "Choose a therapy."
-      : !therapist
-        ? "Choose a therapist."
-        : "Choose a day from the list.";
-    return { chosen, error };
+    const errors: ChoiceErrors = {};
+    if (!therapy) errors.therapy = "Choose a therapy.";
+    if (!therapist) errors.therapist = "Choose a therapist.";
+    if (!day) errors.day = "Choose a day from the list.";
+    return { chosen, errors };
   }
 
   function choicesPage(
     c: Context,
     agent: Agent,
     chosen: Choices,
-    error?: string,
+    errors?: ChoiceErrors,
   ) {
     const recommendedIds = new Set(
       listAilmentsOfAgent(db, agent.id)
@@ -69,9 +73,9 @@ export function appointmentRoutes({ db, now }: Clinic) {
         therapists={listTherapists(db)}
         days={bookableDays(now())}
         chosen={chosen}
-        error={error}
+        errors={errors}
       />,
-      error ? 400 : 200,
+      errors ? 400 : 200,
     );
   }
 
@@ -104,8 +108,8 @@ export function appointmentRoutes({ db, now }: Clinic) {
     const fields = c.req.query();
     if (Object.keys(fields).length === 0) return choicesPage(c, agent, {});
 
-    const { chosen, complete, error } = readChoices(fields);
-    if (!complete) return choicesPage(c, agent, chosen, error);
+    const { chosen, complete, errors } = readChoices(fields);
+    if (!complete) return choicesPage(c, agent, chosen, errors);
     if (fields.change) return choicesPage(c, agent, chosen);
     return timesPage(c, agent, complete);
   });
@@ -115,8 +119,8 @@ export function appointmentRoutes({ db, now }: Clinic) {
     if (!agent) return c.html(<AgentNotFound />, 404);
 
     const fields = await c.req.parseBody();
-    const { chosen, complete, error } = readChoices(fields);
-    if (!complete) return choicesPage(c, agent, chosen, error);
+    const { chosen, complete, errors } = readChoices(fields);
+    if (!complete) return choicesPage(c, agent, chosen, errors);
 
     const startsAt = bookableTimes(complete.day, now()).find(
       (time) => time === fields.time,
@@ -158,7 +162,7 @@ export function appointmentRoutes({ db, now }: Clinic) {
       appointment;
     const title = `Appointment ${status}`;
     return c.html(
-      <Layout title={title} currentPath={c.req.path}>
+      <Layout title={title} isError={!!error} currentPath={c.req.path}>
         <h1>{title}</h1>
         {error && <ErrorMessage>{error}</ErrorMessage>}
         {status === "requested" && <p>Staff will confirm this appointment.</p>}

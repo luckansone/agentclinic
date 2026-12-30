@@ -15,6 +15,8 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. The first start creates `data/agentclinic.db` with sample data. To start again from the sample data, stop the server and delete the `data` folder.
+Open `http://localhost:3000`. The first start creates `data/agentclinic.db` with sample data. Staff add and edit agents, ailments and therapies from the dashboard.
 
-`npm run validate` runs the typecheck, the tests and the build. The project's plans and decisions are in [specs](specs/).
+To start again from the sample data, run `npm run reset`. It replaces everything in the database, without asking, and also works while the server is running.
+
+`npm run validate` runs the typecheck, the tests and the build. `npm run accessibility` scans every page in Chrome; set `CHROME_PATH` if Chrome is not in its usual place. The project's plans and decisions are in [specs](specs/).

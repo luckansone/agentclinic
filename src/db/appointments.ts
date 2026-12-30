@@ -41,7 +41,7 @@ const selectAppointments = `
 
 export function listTherapists(db: Database): Therapist[] {
   return db
-    .prepare<[], Therapist>("SELECT id, name FROM therapists ORDER BY name")
+    .prepare<[], Therapist>("SELECT id, name FROM therapists ORDER BY name COLLATE NOCASE")
     .all();
 }
 
@@ -101,6 +101,21 @@ export function listOpenAppointments(db: Database): Appointment[] {
        ORDER BY startsAt, appointments.id`,
     )
     .all();
+}
+
+/** Completed and cancelled appointments, the latest first. */
+export function listClosedAppointments(
+  db: Database,
+  limit: number,
+): Appointment[] {
+  return db
+    .prepare<[number], Appointment>(
+      `${selectAppointments}
+       WHERE appointments.status IN ('completed', 'cancelled')
+       ORDER BY startsAt DESC, appointments.id DESC
+       LIMIT ?`,
+    )
+    .all(limit);
 }
 
 /** How many different ailments the agents with open appointments have. */

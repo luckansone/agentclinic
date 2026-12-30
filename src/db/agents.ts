@@ -9,7 +9,7 @@ export type Agent = {
 
 export function listAgents(db: Database): Agent[] {
   return db
-    .prepare<[], Agent>("SELECT id, name, model, status FROM agents ORDER BY name")
+    .prepare<[], Agent>("SELECT id, name, model, status FROM agents ORDER BY name COLLATE NOCASE")
     .all();
 }
 

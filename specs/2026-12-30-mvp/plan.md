@@ -2,7 +2,7 @@
 
 How to build what is in the [requirements](requirements.md). Do the groups in order. Each one starts with failing Vitest tests and ends with `npm run validate` passing.
 
-**Status:** not started.
+**Status:** groups 1 to 7 are built. Group 8 waits for the project owner.
 
 **Before starting:** run `nvm use`, so that the work is done on Node.js 26.
 
@@ -29,7 +29,7 @@ How to build what is in the [requirements](requirements.md). Do the groups in or
 ## 4. Reset command
 
 1. Write failing tests: changed data is replaced, a failure keeps the old data, and an open server sees the new data.
-2. Add `src/db/reset.ts` and `npm run reset`. Describe it in `README.md`.
+2. Add `src/reset.ts` and `npm run reset`. Describe it in `README.md`.
 
 ## 5. Home page
 
@@ -45,6 +45,14 @@ How to build what is in the [requirements](requirements.md). Do the groups in or
 
 1. Have separate reviewers go through the whole branch for code and tests, design and accessibility, and specs and product fit.
 2. Reproduce each finding, fix the important ones, and record what is left for later.
+
+Left for later, with the reason:
+
+- Confirm, Complete and Cancel on the dashboard show no confirmation message: not asked for in the requirements.
+- The dashboard does not show an agent's ailments or any descriptions, and the booking form does not describe therapies: useful, but new features.
+- 300-character texts make tall rows on the dashboard: everything stays readable.
+- The scan leaves out the page for a damaged form, which a browser cannot send. It shares its layout with the scanned page for a form that is too large.
+- A request with a broken `Host` header is refused before it reaches the log: browsers do not send these.
 
 ## 8. Finish
 

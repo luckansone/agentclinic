@@ -9,7 +9,7 @@ export type Therapy = {
 export function listTherapies(db: Database): Therapy[] {
   return db
     .prepare<[], Therapy>(
-      "SELECT id, name, description FROM therapies ORDER BY name",
+      "SELECT id, name, description FROM therapies ORDER BY name COLLATE NOCASE",
     )
     .all();
 }
@@ -25,7 +25,7 @@ export function listTherapiesForAilment(
        FROM therapies
        JOIN ailment_therapies ON ailment_therapies.therapy_id = therapies.id
        WHERE ailment_therapies.ailment_id = ?
-       ORDER BY therapies.name`,
+       ORDER BY therapies.name COLLATE NOCASE`,
     )
     .all(ailmentId);
 }
