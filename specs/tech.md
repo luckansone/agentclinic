@@ -32,6 +32,7 @@ This is the target. Folders appear when a phase first needs them.
 src/
   index.ts       starts the server
   app.tsx        creates the Hono app and connects the routes
+  port.ts        reads and checks the PORT setting
   routes/        one file per area: agents, ailments, therapies, appointments, dashboard
   views/         layout and shared page components
   db/            connection, migrations, sample data and queries
@@ -67,11 +68,3 @@ An appointment is `requested`, `confirmed`, `completed` or `cancelled`. Times ar
 ## Access in the first version
 
 A switch in the header chooses agent or staff, and which agent. The choice is kept in a cookie. This is a convenience, not security: anyone can choose any role. Real sign-in must come before the site goes online for real users.
-
-## Changes needed to the current scaffold
-
-These belong to phase 1 of the [roadmap](roadmap.md).
-
-- Move from Node.js 20 to 26. Node.js 20 stopped receiving updates in April 2026, and Hono 5 needs 22.12 or later.
-- Turn on JSX in `tsconfig.json`, using Hono's JSX runtime.
-- Replace the placeholder startup message with the web server.
