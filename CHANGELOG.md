@@ -26,3 +26,13 @@
 - Add the spec for the shared layout, which is now part 1 of phase 2.
 - Change the roadmap to seven phases, with agents and ailments next, followed by therapies, booking and the staff dashboard.
 - Change the booking plan: agents book a therapist at a set time from their own page, and there is no staff or agent switch.
+- Add a database that keeps the clinic's data between restarts. The first start creates it and fills it with sample data.
+- Replace the placeholder pages: `/agents`, `/ailments` and `/therapies` list real records that link to each other, and each agent has its own page.
+- Add booking from an agent's page: choose a therapy, therapist and day, then one of the free times. The clinic is open every day from 09:00 to 17:00 UTC.
+- Prevent double bookings, even when two requests arrive at the same moment.
+- Let agents cancel an appointment until it starts, which frees the time again.
+- Add a staff dashboard at `/dashboard` with counts and every open appointment, where staff confirm, complete or cancel each one.
+- Mark the section in the navigation on the pages below it, such as an agent's page.
+- Stop with a clear message when the server is started on a Node.js version older than 26.
+- Add tests for the database, opening hours, booking, cancelling and the dashboard.
+- Add the spec for the working clinic, which covers the rest of phase 2 and phases 3 to 5, and explain in the README how to run the project.
