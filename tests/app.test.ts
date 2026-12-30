@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { app } from "../src/app.js";
+import { app } from "./clinic.js";
 
 test("the home page shows the clinic's name and mission line", async () => {
   const response = await app.request("/");

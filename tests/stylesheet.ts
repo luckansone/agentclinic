@@ -1,4 +1,4 @@
-import { app } from "../src/app.js";
+import { app } from "./clinic.js";
 
 type Rule = {
   media: string | undefined;

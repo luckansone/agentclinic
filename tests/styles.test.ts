@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { rules, styles } from "./stylesheet.js";
 
-const currentLink = '.site-header nav a[aria-current="page"]';
+const currentLink = ".site-header nav a[aria-current]";
 
 test("the navigation wraps instead of widening the page", () => {
   expect(styles(".site-header nav ul")).toMatchObject({ "flex-wrap": "wrap" });
@@ -53,4 +53,27 @@ test("lines of text stop at a readable length", () => {
   expect(styles(".site-main :is(p, li)")).toMatchObject({
     "max-width": "65ch",
   });
+});
+
+test("time choices are at least 44 px high", () => {
+  expect(styles(".times label")).toMatchObject({
+    "min-height": "var(--touch-target)",
+  });
+});
+
+test("appointments are cards on a phone and a table from 48rem", () => {
+  const wide = rules.find(
+    ({ media, selectors }) =>
+      media === "(min-width: 48rem)" && selectors.includes(".appointments tr"),
+  );
+
+  expect(styles(".appointments tr")).toMatchObject({ display: "block" });
+  expect(styles(".appointments td::before")).toMatchObject({
+    content: "attr(data-label)",
+  });
+  expect(wide?.declarations).toMatchObject({ display: "table-row" });
+});
+
+test("wide tables scroll inside their own box", () => {
+  expect(styles(".table-scroll")).toMatchObject({ "overflow-x": "auto" });
 });

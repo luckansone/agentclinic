@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { app } from "../src/app.js";
+import { app } from "./clinic.js";
 import { Navigation } from "../src/views/navigation.js";
 
 const links = [
@@ -36,7 +36,17 @@ describe("Navigation", () => {
     expect(readNavigation(html)).toEqual(expectedLinks(path));
   });
 
-  test.each(["/nope", "/agents/1"])("marks no link for %s", async (path) => {
+  test.each(["/agents/1", "/agents/1/book"])(
+    "marks the section that %s belongs to, but not as this page",
+    async (path) => {
+      const html = String(await (<Navigation currentPath={path} />));
+
+      expect(html).toContain('<a href="/agents" aria-current="true">');
+      expect(html.match(/aria-current/g)).toHaveLength(1);
+    },
+  );
+
+  test.each(["/nope", "/agentsmith"])("marks no link for %s", async (path) => {
     const html = String(await (<Navigation currentPath={path} />));
 
     expect(readNavigation(html)).toEqual(expectedLinks("none"));

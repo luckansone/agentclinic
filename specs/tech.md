@@ -44,12 +44,17 @@ This is the target. Folders appear when a phase first needs them.
 src/
   index.ts       starts the server
   app.tsx        creates the Hono app and connects the routes
-  clinic.ts      the clinic's name, shared by all pages
-  sections.ts    the clinic's sections, used by the navigation and their pages
+  clinic.ts      the clinic's name, and what the pages need: the database and the clock
+  sections.ts    the clinic's sections, used by the navigation
+  opening-hours.ts  the days and times that can be booked
+  format.ts      dates and times as text
+  node-version.ts  refuses to start on an older Node.js
   port.ts        reads and checks the PORT setting
   routes/        one file per area: agents, ailments, therapies, appointments, dashboard
   views/         layout, header, navigation, main, footer and other shared page components
-  db/            connection, migrations, sample data and queries
+  db/            connection, sample data and queries
+migrations/      numbered SQL files that build the database
+data/            the database itself, not committed
 public/          our own stylesheet and images
 tests/           Vitest tests
 specs/           this constitution
@@ -61,18 +66,20 @@ specs/           this constitution
 | --- | --- |
 | Agent | Name, model, current status |
 | Ailment | Name, description |
-| Therapy | Name, description, duration |
+| Therapy | Name, description |
 | Agent–ailment link | Which ailments an agent has: its presenting complaints |
 | Ailment–therapy link | Which therapies are recommended for which ailments |
 | Therapist | Name |
 | Appointment | Agent, therapist, therapy, start time, status |
 
-An appointment is `requested`, `confirmed`, `completed` or `cancelled`. Times are stored in UTC.
+An appointment is `requested`, `confirmed`, `completed` or `cancelled`. Times are stored and shown in UTC. The clinic is open every day from 09:00 to 17:00, and every appointment starts on the hour and lasts one hour.
+
+Starting the server creates the database, runs new migrations, and adds sample data if it is empty. `DATABASE_PATH` names another file than `data/agentclinic.db`.
 
 ## Rules
 
 - **Pages work without browser JavaScript.** Use links and forms first. Add a script only when a phase needs one.
-- **The database protects bookings.** A database constraint allows only one active appointment per therapist and start time; a check in code is not enough. Cancelled appointments do not count. The booking phase decides how to treat therapies that run past the next start time.
+- **The database protects bookings.** A database constraint allows only one active appointment per therapist and start time; a check in code is not enough. The same goes for an agent and a start time. Cancelled appointments do not count.
 - **Input is validated on the server.** Queries always use parameters, never text joined into SQL.
 - **SQL stays in `src/db/`.** Routes call named functions, which keeps a later move to Postgres contained.
 - **Schema changes are migrations.** They are numbered SQL files that run in order.
@@ -105,6 +112,7 @@ Vitest tests are how we show that a phase works. Each phase's `validation.md` na
 
 - Tests live in `tests/` and are named `*.test.ts`, or `*.test.tsx` when they render components.
 - Shared components have their own tests, which render them without a page or server.
+- `tests/clinic.ts` gives each test its own clinic, with a database in memory and a clock that the test sets.
 - Page tests call the Hono app directly, without starting a server. Only the startup tests start one, on a free port.
 - `npm run validate` must pass on Node.js 26 before a phase is merged.
 - Style tests read the stylesheet through `tests/stylesheet.ts`. They catch a missing or changed rule, not its effect on the page.

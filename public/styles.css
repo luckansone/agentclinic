@@ -15,6 +15,8 @@
   --color-on-teal: #fffdf9;
   --color-coral: #f08a72; /* Too light for text: markers and decoration only. */
   --color-border: #e3dccf;
+  --color-card: #fffdf9;
+  --color-error: #9b2c1f;
   --focus-color: var(--color-teal);
 
   --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -44,6 +46,21 @@
   --pico-primary-hover-background: var(--color-teal-dark);
   --pico-primary-focus: rgb(15 76 74 / 35%);
   --pico-primary-inverse: var(--color-on-teal);
+
+  --pico-secondary: var(--color-muted);
+  --pico-secondary-background: var(--color-muted);
+  --pico-secondary-hover: var(--color-text);
+  --pico-secondary-hover-background: var(--color-text);
+  --pico-secondary-focus: transparent;
+  --pico-secondary-inverse: var(--color-on-teal);
+
+  --pico-form-element-color: var(--color-text);
+  --pico-form-element-background-color: var(--color-card);
+  --pico-form-element-active-background-color: var(--color-card);
+  --pico-form-element-border-color: var(--color-muted);
+
+  --pico-card-background-color: var(--color-card);
+  --pico-card-box-shadow: 0 0 0 1px var(--color-border);
 }
 
 h1,
@@ -121,7 +138,7 @@ body {
   border-bottom: 3px solid currentColor;
 }
 
-.site-header nav a[aria-current="page"] {
+.site-header nav a[aria-current] {
   padding-bottom: 0;
   border-bottom: 3px solid var(--color-coral);
   font-weight: 700;
@@ -161,6 +178,168 @@ body {
   max-width: 65ch;
 }
 
+/* As many columns as fit, and one on a phone. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+
+.cards article {
+  margin: 0;
+}
+
+.cards article > :last-child {
+  margin-bottom: 0;
+}
+
+/* The card that a link on another page led to. */
+.cards article:target {
+  outline: 3px solid var(--color-teal);
+}
+
+.site-main h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.35rem;
+}
+
+.cards h2 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+}
+
+.site-main :is(section, .appointments) {
+  margin-bottom: var(--space-section);
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0 0 0.75rem;
+}
+
+.error-message {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--color-error);
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.narrow {
+  max-width: 32rem;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.times label {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  min-height: var(--touch-target);
+  margin: 0;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--pico-border-radius);
+  background: var(--color-card);
+}
+
+.times label:has(:checked) {
+  border-color: var(--color-teal);
+  box-shadow: inset 0 0 0 2px var(--color-teal);
+  font-weight: 700;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+  margin-bottom: var(--space-section);
+}
+
+.counts div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--pico-border-radius);
+  background: var(--color-card);
+}
+
+.counts dd {
+  margin: 0;
+  color: var(--color-teal);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* On a phone each appointment is a card, so its buttons stay in sight. */
+.appointments,
+.appointments tbody,
+.appointments tr {
+  display: block;
+}
+
+.appointments thead {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.appointments tr {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--pico-border-radius);
+  background: var(--color-card);
+}
+
+.appointments td {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+}
+
+.appointments td::before {
+  content: attr(data-label);
+  font-weight: 700;
+}
+
+.appointments .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.appointments .actions::before {
+  content: none;
+}
+
+.appointments form,
+.appointments button {
+  margin: 0;
+}
+
+.appointments button {
+  min-height: var(--touch-target);
+  padding-block: 0.25rem;
+}
+
 .site-footer {
   padding-block: 1rem;
   border-top: 1px solid var(--color-border);
@@ -188,6 +367,44 @@ body {
 
   .site-header .container > a {
     align-self: auto;
+  }
+
+  .appointments {
+    display: table;
+  }
+
+  .appointments thead {
+    position: static;
+    display: table-header-group;
+    clip-path: none;
+  }
+
+  .appointments tbody {
+    display: table-row-group;
+  }
+
+  .appointments tr {
+    display: table-row;
+    border: 0;
+  }
+
+  .appointments th {
+    padding: 0.5rem;
+  }
+
+  .appointments :is(td, .actions) {
+    display: table-cell;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .appointments td::before {
+    content: none;
+  }
+
+  .appointments .actions form {
+    display: inline-block;
+    margin: 0.25rem 0.5rem 0.25rem 0;
   }
 }
 

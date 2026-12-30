@@ -5,7 +5,7 @@ const page = styles(':root[data-theme="light"]');
 const header = styles(".site-header");
 const footer = styles(".site-footer");
 const skipLink = styles(".skip-link");
-const currentLink = styles('.site-header nav a[aria-current="page"]');
+const currentLink = styles(".site-header nav a[aria-current]");
 
 /** Follows var() to the hex colour in a declaration. */
 function colour(value: string | undefined): string {
@@ -58,6 +58,19 @@ describe("text has a contrast of at least 4.5 to 1", () => {
       page["--pico-primary-inverse"],
       page["--pico-primary-hover-background"],
     ],
+    ["secondary button labels", page["--pico-secondary"], pageBackground],
+    [
+      "hovered secondary button labels",
+      page["--pico-secondary-hover"],
+      pageBackground,
+    ],
+    ["text on cards", page["--pico-color"], page["--pico-card-background-color"]],
+    [
+      "text in fields",
+      page["--pico-form-element-color"],
+      page["--pico-form-element-background-color"],
+    ],
+    ["error messages", styles(".error-message").color, pageBackground],
   ])("%s", (_, text, background) => {
     expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);
   });
@@ -66,6 +79,16 @@ describe("text has a contrast of at least 4.5 to 1", () => {
 describe("markers have a contrast of at least 3 to 1", () => {
   test.each([
     ["the current page's bar", currentLink["border-bottom"], header.background],
+    [
+      "field borders on the page",
+      page["--pico-form-element-border-color"],
+      pageBackground,
+    ],
+    [
+      "field borders inside the field",
+      page["--pico-form-element-border-color"],
+      page["--pico-form-element-background-color"],
+    ],
     ["focus outlines on the page", page["--focus-color"], pageBackground],
     ["focus outlines in the header", header["--focus-color"], header.background],
   ])("%s", (_, marker, background) => {

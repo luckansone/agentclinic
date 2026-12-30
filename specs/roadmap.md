@@ -31,6 +31,8 @@ Built and merged in two parts.
 
 ### Part 2: Agents and ailments
 
+Built together with phases 3 to 5: see the [working clinic](2026-12-30-working-clinic/requirements.md).
+
 - SQLite database + first migration (`agents` table)
 - Seed a handful of fictional agents
 - `/agents` page listing all agents

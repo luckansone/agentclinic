@@ -1,27 +1,30 @@
 import { expect, test } from "vitest";
-import { app } from "../src/app.js";
+import { app, createClinic } from "./clinic.js";
 
 test.each([
-  ["/agents", "Agents", "meet the agents who visit the clinic"],
-  ["/ailments", "Ailments", "look up what is troubling you"],
-  ["/therapies", "Therapies", "compare therapies"],
-  ["/dashboard", "Dashboard", "see and manage upcoming appointments"],
-])("%s is a placeholder page called %s", async (path, name, offer) => {
-  const response = await app.request(path);
-  const html = await response.text();
+  ["/agents", "Agents"],
+  ["/ailments", "Ailments"],
+  ["/therapies", "Therapies"],
+  ["/dashboard", "Dashboard"],
+])("%s is a page with one heading: %s", async (path, name) => {
+  const { status, html } = await createClinic().get(path);
 
-  expect(response.status).toBe(200);
+  expect(status).toBe(200);
   expect(html).toContain(`<title>${name} – AgentClinic</title>`);
   expect(html.match(/<h1/g)).toHaveLength(1);
   expect(html).toContain(`<h1>${name}</h1>`);
-  expect(html).toMatch(
-    new RegExp(`<p>This section is not open yet\\. Soon .*${offer}`),
-  );
+  expect(html).not.toContain("not open yet");
 });
 
-test("an address below a section is not found", async () => {
-  expect((await app.request("/agents/1")).status).toBe(404);
-});
+test.each(["/agents", "/ailments", "/therapies", "/dashboard"])(
+  "%s also works before there is any data",
+  async (path) => {
+    const { status, html } = await createClinic({ sampleData: false }).get(path);
+
+    expect(status).toBe(200);
+    expect(html).toMatch(/No [a-z ]+ yet\./);
+  },
+);
 
 test("a trailing slash leads to the page without it", async () => {
   const response = await app.request("/agents/?from=email");
