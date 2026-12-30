@@ -6,7 +6,7 @@ A phase is done when its result works in the browser, its tests pass, the typech
 
 ## Foundation
 
-- [ ] **1. Hello, clinic.** Move to Node.js 26 and add Hono. Opening `/` shows a page with the clinic's name.
+- [x] **1. Hello, clinic.** Move to Node.js 26 and add Hono. Opening `/` shows a page with the clinic's name.
 - [ ] **2. Shared layout.** Every page has the same header, navigation, footer and stylesheet, with the clinic's colours and type.
 - [ ] **3. Home page.** `/` explains what the clinic is, in its own voice, and looks good on a phone and a desktop.
 
