@@ -1,0 +1,53 @@
+# MVP: validation
+
+How to know that the MVP meets its [requirements](requirements.md) and can be merged into `main`. Every box must be ticked.
+
+## 1. Automated checks
+
+Run these on Node.js 26, starting from a clean install with `npm ci`.
+
+- [ ] `npm run validate` passes.
+- [ ] `npm run accessibility` finds no errors on any page, at 375 and 1280 px.
+
+The Vitest tests cover:
+
+- [ ] Errors: the 500 page without technical details, a damaged form, a form that is too large, and `/health` with and without a working database.
+- [ ] Logging: one line per request, without queries or form contents.
+- [ ] Past appointments: only closed ones, in order, and at most 20.
+- [ ] Records: adding and editing agents, ailments and therapies, with their links.
+- [ ] Wrong input for every field of every form, with the entered values kept.
+- [ ] Names already in use, ignoring upper and lower case, and existing data after the new migration.
+- [ ] The reset: data replaced, old data kept after a failure, and a running server showing the new data.
+- [ ] The home page: one main button that leads to booking, and links to ailments and therapies.
+
+## 2. In the browser
+
+Check every page, using the built server and a temporary database. Note the date and browser version here.
+
+- [ ] Each page fits at 320, 375, 768, 1280 and 1920 px, without sideways scrolling of the page.
+- [ ] Buttons, fields and choices are at least 44 px high.
+- [ ] Booking from the home page, and adding and editing a record, work with only a keyboard, and focus is always visible.
+- [ ] Each page has one `h1`, headings in order, and labelled fields. Messages are linked to their fields.
+- [ ] Pages stay readable in high-contrast mode, and with text enlarged to 200%.
+- [ ] The browser console shows no errors, apart from expected statuses and a missing `favicon.ico`.
+
+## 3. Independent review
+
+- [ ] Reviewers have gone through the whole branch from three perspectives: code and tests, design and accessibility, specs and product fit.
+- [ ] Every important finding is fixed. The rest are written down with a reason.
+
+## 4. Checks by the project owner
+
+- [ ] **First-time visitor:** someone who has not seen the site is given only the home page and asked to "book an appointment for an agent". They finish without help. Write down where they hesitate.
+- [ ] **Look:** screenshots of the new and changed pages, on a phone and a desktop, are approved.
+- [ ] **Safari:** booking, and editing a record, work from start to finish.
+- [ ] **Real phone:** booking, and editing a record, work from start to finish.
+
+## 5. Ready to merge
+
+- [ ] Every point under "The first version is a success when" in [mission.md](../mission.md) is met.
+- [ ] Nothing listed as out of scope has been added, there is no new runtime dependency, and `axe-core` is the only new development dependency.
+- [ ] `specs/tech.md` and `README.md` match the code.
+- [ ] `CHANGELOG.md` includes this work.
+- [ ] Everything is committed on `mvp`, and the branch merges into `main` without conflicts.
+- [ ] Last of all, phases 6 and 7 are marked ✅ in `specs/roadmap.md`.
