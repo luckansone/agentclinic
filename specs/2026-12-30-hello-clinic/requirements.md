@@ -32,6 +32,13 @@ Opening `/` in a browser shows a page with the clinic's name, served by Hono on 
 - Every page links to one stylesheet, `/styles.css`, which sets the colours, type and spacing. The colours are placeholders until phase 2.
 - Links show a visible outline when reached by keyboard, and text contrast is at least 4.5 to 1.
 
+### Responsive design
+
+- Both pages follow [Responsive design](../tech.md#responsive-design) and work from 320 px wide upward.
+- Spacing and heading size grow with the screen, and content stops widening at 60rem.
+- Long words and wide images never make the page scroll sideways.
+- The header link is at least 44 px high.
+
 ### Health check, `GET /health`
 
 - Returns status 200 and the plain text `OK`.
@@ -68,6 +75,8 @@ Opening `/` in a browser shows a page with the clinic's name, served by Hono on 
 | The stylesheet is a static file that pages link to | Node.js cannot import a CSS file as a bundler does, and the project has no bundler. Hono serves the file from `public/`. |
 | The `public/` folder is found relative to the code | The stylesheet then loads whichever folder the server is started from. |
 | A bad `PORT` stops startup | Falling back to 3000 would hide the mistake. |
+| The stylesheet is phone first, with one breakpoint at 48rem | It is a product rule in tech.md, and two simple pages need no more than one. |
+| Vitest tests are the main validation | They are repeatable, and `npm run validate` runs them with the typecheck and build. The browser is still used to check how pages look. |
 | Node.js 26 is installed with nvm | The development machine had only versions 16 to 22. Version 26.15.1 was installed and used for validation. |
 
 ## Constraints

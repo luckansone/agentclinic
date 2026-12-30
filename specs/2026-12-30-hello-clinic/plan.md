@@ -2,7 +2,7 @@
 
 How to build what is in the [requirements](requirements.md). Do the groups in order. Each one ends with the tests and typecheck passing.
 
-**Status:** all seven groups are built and validated on Node.js 26.
+**Status:** all nine groups are built and validated on Node.js 26.
 
 **Before starting:** Node.js 26 must be installed, with `nvm install 26`.
 
@@ -62,3 +62,23 @@ Added after groups 1 to 6 were finished. It brings forward part of phase 2.
 5. Work through the layout section of [validation.md](validation.md).
 6. Update `specs/tech.md` and phase 2 in `specs/roadmap.md` to match what is now built.
 7. Commit the work on `phase-1-hello-clinic`.
+
+## 8. Validation with Vitest
+
+Added after phase 1 was merged, on the `replanning` branch.
+
+1. Add a `validate` script to `package.json` that runs the typecheck, the Vitest tests and the build.
+2. Add `tests/startup.test.ts`, which starts the real server to replace checks that were only done by hand:
+   - With a free port, it prints its address and `/health` answers.
+   - With `PORT=abc`, it prints the message and exits with code 1.
+3. Add `tests/layout.test.tsx`, which renders `Header`, `Main`, `Footer` and `Layout` on their own. It covers their content and order, the page title, escaping of unsafe text, the stylesheet link, and that no scripts are sent.
+4. Describe the approach in `specs/tech.md`, and use `npm run validate` in the roadmap's definition of done and in [validation.md](validation.md).
+
+## 9. Responsive design
+
+Added after phase 1 was merged, on the `replanning` branch.
+
+1. Add the responsive rules to `specs/tech.md`, and refer to them from the mission, the roadmap and this spec.
+2. Write a failing test that the stylesheet's width media queries only use `min-width`, in `rem`.
+3. Make `public/styles.css` phone first: smaller spacing by default, more from `48rem`, a heading that scales, wrapping for long words, images that shrink to fit, and a header link at least 44 px high.
+4. Check both pages at 320, 375, 768, 1280 and 1920 px.

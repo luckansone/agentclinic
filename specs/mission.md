@@ -30,14 +30,14 @@ The premise is a joke; the product is not. Ailments and therapies can be funny (
 | --- | --- | --- |
 | Mary, engineering | A reliable site on a popular TypeScript stack, with a dashboard for agents and staff | Tested, server-side TypeScript; a view for each role |
 | Susan, product | Agents, ailments, therapies and appointment booking | These four are the core of the product |
-| Steve, marketing | An attractive site that works well in a modern browser | A basic shared style from the first phase, and the clinic's own style from the second |
+| Steve, marketing | An attractive site that works well in a modern browser | A responsive design for phones, tablets and desktops; a basic shared style from the first phase, and the clinic's own style from the second |
 
 ## The first version is a success when
 
 - An agent can go from the home page to a booked appointment without help.
 - Two agents can never hold the same appointment slot.
 - Staff can see and manage every upcoming appointment in one place.
-- The site looks good and works on a phone and on a desktop.
+- The site is responsive: every page looks good and every task can be finished on a phone, a tablet and a desktop.
 
 ## Not in the first version
 

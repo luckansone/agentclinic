@@ -10,9 +10,9 @@ AgentClinic is one server-side TypeScript application. The server handles reques
 | Language | TypeScript, strict, ES modules | Already set up |
 | Web framework | Hono 5 with `@hono/node-server` | See below |
 | Pages | Hono JSX, rendered on the server | Typed components without a browser framework |
-| Styling | One hand-written CSS file using custom properties, served from `public/` | No build step; modern browsers cover what we need |
+| Styling | One hand-written, responsive CSS file using custom properties, served from `public/` | No build step; modern browsers cover what we need. See [Responsive design](#responsive-design) |
 | Database | SQLite through `better-sqlite3` | One file, no database server to run |
-| Tests | Vitest | Already set up |
+| Tests and validation | Vitest | Already set up; see [Validation](#validation) |
 | Development | `tsx watch` | Already set up |
 
 ## Why Hono
@@ -63,8 +63,37 @@ An appointment is `requested`, `confirmed`, `completed` or `cancelled`. Times ar
 - **SQL stays in `src/db/`.** Routes call named functions, which keeps a later move to Postgres contained.
 - **Schema changes are migrations.** They are numbered SQL files that run in order.
 - **Every phase includes tests** for its new behaviour, including what happens when input is wrong.
+- **Pages are responsive.** Every page follows [Responsive design](#responsive-design).
 - **Pages are accessible:** semantic HTML, labelled fields, keyboard use and readable contrast.
 - **New dependencies need a reason,** written down in this file.
+
+## Responsive design
+
+Every page works from 320 px wide upward, with the same content and features at every width.
+
+- **Phone first.** Base styles suit the narrowest screen. Media queries only use `min-width`, in `rem`, to add to them.
+- **One shared breakpoint so far:** `48rem` (768 px), for tablets and wider. Add another only when the content needs it.
+- **Fluid sizes.** Use relative units, `clamp()`, flexbox and grid instead of fixed widths. Text stops widening at `--page-width`.
+- **No sideways scrolling of the page.** Long words wrap and images shrink to fit. A wide table may scroll inside its own container.
+- **Touch targets** for buttons, form fields and navigation links are at least 44 px high. Links inside a sentence are exempt.
+- **Nothing depends on hover,** since touch screens do not have it.
+
+Check each page in a browser at 320, 375, 768, 1280 and 1920 px.
+
+## Validation
+
+Vitest tests are how we show that a phase works. Each phase's `validation.md` names the behaviour its tests must cover.
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs all Vitest tests once |
+| `npm run validate` | Runs the typecheck, the Vitest tests and the build, stopping at the first failure |
+
+- Tests live in `tests/` and are named `*.test.ts`, or `*.test.tsx` when they render components.
+- Shared components have their own tests, which render them without a page or server.
+- Page tests call the Hono app directly, without starting a server. Only the startup tests start one, on a free port.
+- `npm run validate` must pass on Node.js 26 before a phase is merged.
+- Tests do not show how a page looks, so each phase is also checked in a browser at the widths listed under [Responsive design](#responsive-design).
 
 ## Access in the first version
 
