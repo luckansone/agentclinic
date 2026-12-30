@@ -32,7 +32,9 @@ Express is used even more, but it needs separate packages for types and template
 
 It is installed from npm as `@picocss/pico` and sent by our own server, never from another site. Our stylesheet loads after it and sets the clinic's look through Pico's `--pico-*` custom properties. Before writing a new rule, check whether Pico already covers it.
 
-The clinic's coral is too light for text. Use it only as a marker on teal, or as decoration. A test checks the contrast of every text colour.
+The cost: Pico's file is about 83 KB before compression, and some of our rules exist only to override it. A stylesheet written entirely by hand would be smaller, but we would have to design and test every form, button and table ourselves.
+
+The clinic's coral is too light for text. Use it only as a marker on teal, or as decoration. Tests check the contrast of the colour pairs listed in `tests/colours.test.ts`; add a pair there with each new colour.
 
 ## Structure
 
@@ -57,19 +59,20 @@ specs/           this constitution
 
 | Record | Holds |
 | --- | --- |
-| Agent | Name, model, short bio |
+| Agent | Name, model, current status |
 | Ailment | Name, description |
 | Therapy | Name, description, duration |
-| Ailment–therapy link | Which therapies treat which ailments |
-| Slot | Therapy, start time |
-| Appointment | Agent, ailment, slot, status |
+| Agent–ailment link | Which ailments an agent has: its presenting complaints |
+| Ailment–therapy link | Which therapies are recommended for which ailments |
+| Therapist | Name |
+| Appointment | Agent, therapist, therapy, start time, status |
 
 An appointment is `requested`, `confirmed`, `completed` or `cancelled`. Times are stored in UTC.
 
 ## Rules
 
 - **Pages work without browser JavaScript.** Use links and forms first. Add a script only when a phase needs one.
-- **The database protects bookings.** A database constraint allows only one active appointment per slot; a check in code is not enough.
+- **The database protects bookings.** A database constraint allows only one active appointment per therapist and start time; a check in code is not enough. Cancelled appointments do not count. The booking phase decides how to treat therapies that run past the next start time.
 - **Input is validated on the server.** Queries always use parameters, never text joined into SQL.
 - **SQL stays in `src/db/`.** Routes call named functions, which keeps a later move to Postgres contained.
 - **Schema changes are migrations.** They are numbered SQL files that run in order.
@@ -84,7 +87,7 @@ Every page works from 320 px wide upward, with the same content and features at 
 
 - **Phone first.** Base styles suit the narrowest screen. Media queries in our stylesheet only use `min-width`, in `rem`, to add to them.
 - **One breakpoint of our own so far:** `48rem` (768 px), for tablets and wider, which is also one of Pico's. Add another only when the content needs it.
-- **Fluid sizes.** Use relative units, `clamp()`, flexbox and grid instead of fixed widths. Pico's `container` class limits the page width.
+- **Fluid sizes.** Use relative units, `clamp()`, flexbox and grid instead of fixed widths. Pico's `container` class limits the page width, and text is limited to `65ch` within it.
 - **No sideways scrolling of the page.** Long words wrap and images shrink to fit. A wide table may scroll inside its own container.
 - **Touch targets** for buttons, form fields and navigation links are at least 44 px high. Links inside a sentence are exempt.
 - **Nothing depends on hover,** since touch screens do not have it.
@@ -104,8 +107,9 @@ Vitest tests are how we show that a phase works. Each phase's `validation.md` na
 - Shared components have their own tests, which render them without a page or server.
 - Page tests call the Hono app directly, without starting a server. Only the startup tests start one, on a free port.
 - `npm run validate` must pass on Node.js 26 before a phase is merged.
+- Style tests read the stylesheet through `tests/stylesheet.ts`. They catch a missing or changed rule, not its effect on the page.
 - Tests do not show how a page looks, so each phase is also checked in a browser at the widths listed under [Responsive design](#responsive-design).
 
 ## Access in the first version
 
-A switch in the header chooses agent or staff, and which agent. The choice is kept in a cookie. This is a convenience, not security: anyone can choose any role. Real sign-in must come before the site goes online for real users.
+There are no accounts and no roles to choose. An agent's page is where that agent books and cancels, and `/dashboard` is where staff work. Anyone can open both, so real sign-in must come before the site goes online for real users.

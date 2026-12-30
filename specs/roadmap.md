@@ -1,56 +1,82 @@
 # Roadmap
 
-Each phase ends in something you can see or try. Do them in order, one at a time. Phases are small, except phase 4, which builds the core of the product in one step.
+Phases are intentionally focused — each one is a shippable slice of work, independently reviewable and testable. Do them in order, one at a time.
 
-A phase is done when its result works in the browser at every width in [Responsive design](tech.md#responsive-design), its behaviour is covered by Vitest tests, `npm run validate` passes, and it is committed. See [Validation](tech.md#validation).
+A phase, or a part of one, is done when:
 
-## Foundation
+- its result works in the browser at every width in [Responsive design](tech.md#responsive-design);
+- its behaviour is covered by Vitest tests, and `npm run validate` passes;
+- every box in its `validation.md` is ticked, and it is committed.
 
-- [x] **1. Hello, clinic.** Move to Node.js 26 and add Hono. Opening `/` shows a page with the clinic's name, in a basic layout with a header, footer and stylesheet.
-- [x] **2. Shared layout.** Add navigation to the layout from phase 1, and replace its placeholder style with the clinic's colours and type. The navigation works on a phone without browser JavaScript.
-- [ ] **3. Home page.** `/` explains what the clinic is, in its own voice, and looks good on a phone, a tablet and a desktop.
+Mark it ✅ here last. See [Validation](tech.md#validation).
 
-## The clinic
+---
 
-- [ ] **4. Agents, ailments and therapies, booking and staff dashboard.** An agent can go from finding a therapy to a booked appointment, and staff can manage the day. Its pages replace the placeholders from phase 2. Build the parts in this order:
+## Phase 1 — Hello Hono ✅
 
-  **Agents**
+- Install and configure Hono with `tsx` dev server
+- Single `/` route showing the clinic's name and mission line
+- Confirm TypeScript types work end-to-end
 
-  - **Database.** One command creates the SQLite database and fills it with a few sample agents.
-  - **Agent list.** `/agents` lists the agents from the database.
-  - **Agent page.** Choosing an agent shows its details. An unknown agent shows a friendly "not found" page.
+## Phase 2 — Agents & Ailments
 
-  **Ailments and therapies**
+Built and merged in two parts.
 
-  - **Ailment list.** `/ailments` lists sample ailments with short descriptions.
-  - **Therapy list.** `/therapies` lists sample therapies with their durations.
-  - **Ailment page.** Choosing an ailment shows the therapies that treat it.
-  - **Therapy page.** Choosing a therapy shows the ailments it treats.
+### Part 1: Shared layout
 
-  **Booking**
+- Server-side JSX layout component (header, nav, main, footer)
+- Basic CSS (custom properties, reset, typography)
+- All routes render inside the shared layout
+- Placeholder pages for the sections that are not built yet
 
-  - **Role switch.** The header lets you act as staff or as a chosen agent, and remembers the choice.
-  - **Open slots.** A therapy page lists its available times from sample data.
-  - **Book an appointment.** An agent picks an ailment, therapy and slot, then sees a confirmation page. A slot that is already taken is refused with a clear message.
-  - **My appointments.** An agent sees its own upcoming and past appointments.
-  - **Cancel a booking.** An agent cancels an upcoming appointment, and the slot opens again.
+### Part 2: Agents and ailments
 
-  **Staff dashboard**
+- SQLite database + first migration (`agents` table)
+- Seed a handful of fictional agents
+- `/agents` page listing all agents
+- `/agents/:id` page showing a single agent's profile (name, model type, current status, presenting complaints)
+- `ailments` table + seed data (e.g., "context-window claustrophobia", "prompt fatigue")
+- `/ailments` list page
+- Link agents to one or more ailments
+- Replace the `/agents` and `/ailments` placeholders
 
-  - **Upcoming appointments.** `/dashboard` shows staff every upcoming appointment in time order, and stays readable on a phone.
-  - **Manage an appointment.** Staff confirm, complete or cancel an appointment from the dashboard.
-  - **The day at a glance.** The dashboard shows today's appointment count and the most common ailments.
+## Phase 3 — Therapies Catalog
 
-## Finish
+- `therapies` table + seed data
+- `/therapies` list page
+- Map ailments → recommended therapies
+- Replace the `/therapies` placeholder
 
-- [ ] **5. Quality pass.** Check every page on a phone, a tablet and a desktop, with a keyboard, and with empty or wrong data. Fix what is found.
+## Phase 4 — Appointment Booking
 
-The first version is complete here.
+- `therapists` table with names only + seed data
+- `appointments` table (agent, therapist, therapy, datetime, status)
+- The database refuses a second active appointment for the same therapist and time
+- Form to book an appointment from an agent's detail page
+- Basic validation and confirmation page
+- An agent's detail page lists its appointments, and an upcoming one can be cancelled
 
-## Later, not yet planned
+## Phase 5 — Staff Dashboard
 
-- Real sign-in and permissions, required before going online for real users
-- Hosting, and a move to Postgres if it is needed
-- An API so agents can book without a browser
-- Staff editing of ailments, therapies and slots
-- Anything new from Susan's full feature list
+- `/dashboard` with summary counts: agents, open appointments, ailments in-flight
+- Table of upcoming appointments, where staff confirm, complete or cancel each one
+- Simple table views for staff to manage records
+- Replace the `/dashboard` placeholder
+- Mary's dashboard is now real
+
+## Phase 6 — Polish & Accessibility
+
+- Responsive layout audit across all pages (mobile-first foundation established in Phase 1; Phase 6 ensures every new page and component follows the pattern)
+- Semantic HTML audit
+- Keyboard navigation and focus styles audit
+- A short introduction on the home page, leading visitors to the agents, ailments and therapies
+
+## Phase 7 — Hardening
+
+- Error page for 500 (the 404 page was built in Phase 1)
+- Audit of input validation on all forms (each form is validated in the phase that builds it)
+- Basic logging middleware
+
+---
+
+Later phases (not yet planned): auth, email notifications, therapist profiles, reporting.

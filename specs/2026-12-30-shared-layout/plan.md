@@ -1,8 +1,8 @@
 # Shared layout: plan
 
-How to build what is in the [requirements](requirements.md). Do the groups in order. Each one starts with failing Vitest tests and ends with `npm run validate` passing.
+How to build what is in the [requirements](requirements.md), which are part 1 of phase 2. Do the groups in order. Each one starts with failing Vitest tests and ends with `npm run validate` passing.
 
-**Status:** all seven groups are built. The project owner's checks and `/changelog` are still to do.
+**Status:** groups 1 to 8 are built. The project owner's checks, `/changelog` and the roadmap mark in group 9 are still to do.
 
 **Before starting:** run `nvm use`, so that the work is done on Node.js 26.
 
@@ -51,9 +51,27 @@ How to build what is in the [requirements](requirements.md). Do the groups in or
 3. Mark the current page with a coral bar under its link as well as heavier text.
 4. Show the skip link only when it has focus, and make sure focus outlines are visible on both teal and off-white. Pico's own outline is partly transparent, so keep ours.
 
-## 7. Validate and record
+## 7. Validate
+
 
 1. Work through [validation.md](validation.md), including the checks that need the project owner.
 2. Update `specs/tech.md`: add `sections.ts` to the structure, `navigation` to the views, and the rule for using coral. Pico CSS is already described there.
-3. Tick phase 2 in `specs/roadmap.md`, and note in phase 4 that its pages replace the placeholders.
-4. Commit the work on `phase-2-shared-layout`. The project owner then runs `/changelog`, and the result is committed.
+
+## 8. Fix what the review found
+
+Three independent reviews of the branch covered the code, the design and the specs. Each fix starts with a failing test where a test can show it.
+
+1. Make the style tests check how colours and sizes are used, not only that they exist. Break the stylesheet on purpose to prove that the tests notice.
+2. Mark no link on "Page not found", even when a form is sent to a section's address. Redirect addresses with a trailing slash.
+3. Keep the current page's marker clear in high-contrast mode, and focus outlines visible around filled buttons.
+4. Limit the length of text lines. Let the header wrap when text is enlarged, and print the clinic's name in teal without the navigation.
+5. Add the clinic's name to page titles, and say first that a section is not open yet.
+6. Let browsers keep the stylesheets, but check that they are current.
+7. Start the server from another folder in the startup tests.
+8. Record [what later phases need to know](requirements.md#for-later-phases).
+
+## 9. Finish
+
+1. The project owner does the checks in [validation.md](validation.md#4-checks-by-the-project-owner).
+2. Commit the work on `phase-2-shared-layout`. The project owner then runs `/changelog`, and the result is committed.
+3. Mark phase 2, part 1 with ✅ in `specs/roadmap.md` last, once every other box in `validation.md` is ticked.
