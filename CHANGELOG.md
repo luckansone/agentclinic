@@ -36,3 +36,16 @@
 - Stop with a clear message when the server is started on a Node.js version older than 26.
 - Add tests for the database, opening hours, booking, cancelling and the dashboard.
 - Add the spec for the working clinic, which covers the rest of phase 2 and phases 3 to 5, and explain in the README how to run the project.
+- Mark phases 2 to 5 as done, after the project owner's checks.
+- Change the home page to introduce the clinic and lead to booking with one main button, with links to ailments and therapies below it.
+- Add pages where staff add and edit agents, ailments and therapies, including which ailments an agent has and which therapies an ailment calls for.
+- Prevent two agents, two ailments or two therapies from having the same name, whatever the capitals. In an existing database, a later duplicate gets its number added.
+- Add the 20 latest completed and cancelled appointments to the dashboard.
+- Add plain pages for unexpected failures, damaged forms and forms over 64 KB, without technical details.
+- Add a log line for each request, without form contents or the part of the address after `?`.
+- Change `/health` to report a problem when the database cannot be read.
+- Change the booking form to show a message at each missing choice.
+- Add `npm run reset`, which replaces everything in the database with sample data, even while the server is running.
+- Add `npm run accessibility`, which scans every page for accessibility problems in Chrome.
+- Add tests for errors, logging, unexpected input, editing records, the reset and the home page.
+- Add the spec for the MVP, which covers phases 6 and 7 together with record editing, past appointments and the reset command.

@@ -6,12 +6,16 @@ import { Hono } from "hono";
 import { etag } from "hono/etag";
 import { createMiddleware } from "hono/factory";
 import { trimTrailingSlash } from "hono/trailing-slash";
-import { type Clinic, clinicName } from "./clinic.js";
+import type { Clinic } from "./clinic.js";
+import { checkDatabase } from "./db/connection.js";
+import { checkForm, limitFormSize } from "./forms.js";
+import { logRequests } from "./log.js";
 import { agentRoutes } from "./routes/agents.js";
 import { ailmentRoutes } from "./routes/ailments.js";
 import { dashboardRoutes } from "./routes/dashboard.js";
+import { homeRoutes } from "./routes/home.js";
 import { therapyRoutes } from "./routes/therapies.js";
-import { Layout } from "./views/layout.js";
+import { ProblemPage } from "./views/problem-page.js";
 
 // Resolved from this file, so it works from src/, dist/ and any start folder.
 const publicFolder = fileURLToPath(new URL("../public", import.meta.url));
@@ -26,9 +30,16 @@ const revalidate = createMiddleware(async (c, next) => {
 });
 
 export function createApp(clinic: Clinic) {
+  const { db, log } = clinic;
   const app = new Hono();
 
+  /** The details are for the log only: pages never show them. */
+  const logFailure = (error: unknown) =>
+    log(error instanceof Error ? (error.stack ?? error.message) : String(error));
+
+  app.use(logRequests(log));
   app.use(trimTrailingSlash());
+  app.use(limitFormSize, checkForm);
 
   app.get(
     "/pico.min.css",
@@ -43,33 +54,40 @@ export function createApp(clinic: Clinic) {
     serveStatic({ root: publicFolder }),
   );
 
-  app.get("/", (c) =>
-    c.html(
-      <Layout currentPath={c.req.path}>
-        <h1>{clinicName}</h1>
-        <p>A place where AI agents get relief from their humans.</p>
-      </Layout>,
-    ),
-  );
-
+  app.route("/", homeRoutes());
   app.route("/agents", agentRoutes(clinic));
   app.route("/ailments", ailmentRoutes(clinic));
   app.route("/therapies", therapyRoutes(clinic));
   app.route("/dashboard", dashboardRoutes(clinic));
 
-  app.get("/health", (c) => c.text("OK"));
+  app.get("/health", (c) => {
+    try {
+      checkDatabase(db);
+      return c.text("OK");
+    } catch (error) {
+      logFailure(error);
+      return c.text("The database cannot be read", 503);
+    }
+  });
 
   app.notFound((c) =>
     c.html(
-      <Layout title="Page not found">
-        <h1>Page not found</h1>
-        <p>
-          There is no page at this address. <a href="/">Go to the home page</a>
-        </p>
-      </Layout>,
+      <ProblemPage title="Page not found">
+        There is no page at this address.
+      </ProblemPage>,
       404,
     ),
   );
+
+  app.onError((error, c) => {
+    logFailure(error);
+    return c.html(
+      <ProblemPage title="Something went wrong">
+        This is our fault, not yours. Please try again in a moment.
+      </ProblemPage>,
+      500,
+    );
+  });
 
   return app;
 }

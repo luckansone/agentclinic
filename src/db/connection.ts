@@ -21,6 +21,11 @@ export function openDatabase(file: string): Database {
   return db;
 }
 
+/** Throws when the database cannot be read. */
+export function checkDatabase(db: Database): void {
+  db.prepare("SELECT 1 FROM agents LIMIT 1").get();
+}
+
 /** Runs the numbered SQL files that this database has not had yet, in order. */
 function migrate(db: Database): void {
   db.exec(

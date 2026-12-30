@@ -36,7 +36,7 @@ describe("choosing", () => {
     expect(html).toContain("<h1>Book an appointment for Patch</h1>");
     for (const name of ["therapy", "therapist", "day"]) {
       expect(html).toMatch(
-        new RegExp(`<label[^>]*>[^<]+<select name="${name}" required`),
+        new RegExp(`<label for="${name}">[^<]+</label><select name="${name}" id="${name}" required`),
       );
     }
     expect(html).toContain('<option value="2026-12-31">Thursday 31 December</option>');

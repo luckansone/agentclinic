@@ -56,7 +56,7 @@ test("lines of text stop at a readable length", () => {
 });
 
 test("time choices are at least 44 px high", () => {
-  expect(styles(".times label")).toMatchObject({
+  expect(styles(".choices label")).toMatchObject({
     "min-height": "var(--touch-target)",
   });
 });
@@ -76,4 +76,16 @@ test("appointments are cards on a phone and a table from 48rem", () => {
 
 test("wide tables scroll inside their own box", () => {
   expect(styles(".table-scroll")).toMatchObject({ "overflow-x": "auto" });
+});
+
+test("long names wrap instead of widening cards, choices and tables", () => {
+  for (const selector of [
+    ".cards :is(h2, h3)",
+    ".choices label",
+    '.appointments :is([data-label="Agent"], [data-label="Therapy"])',
+    ".records td:not(.action-link)",
+  ]) {
+    expect(styles(selector)).toMatchObject({ "overflow-wrap": "anywhere" });
+  }
+  expect(styles(".choices input")).toMatchObject({ "flex-shrink": "0" });
 });

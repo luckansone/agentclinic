@@ -88,35 +88,54 @@ function sampleAppointments(now: Date): string[][] {
 /** Fills an empty database. Does nothing when there is already any agent. */
 export function addSampleData(db: Database, now: Date): void {
   db.transaction(() => {
-    if (db.prepare("SELECT 1 FROM agents").get()) return;
-
-    const add = (sql: string, rows: readonly (readonly string[])[]) => {
-      const statement = db.prepare<string[]>(sql);
-      for (const row of rows) statement.run(...row);
-    };
-    add("INSERT INTO agents (name, model, status) VALUES (?, ?, ?)", agents);
-    add("INSERT INTO ailments (name, description) VALUES (?, ?)", ailments);
-    add("INSERT INTO therapies (name, description) VALUES (?, ?)", therapies);
-    add(
-      `INSERT INTO agent_ailments (agent_id, ailment_id)
-       SELECT agents.id, ailments.id FROM agents, ailments
-       WHERE agents.name = ? AND ailments.name = ?`,
-      complaints,
-    );
-    add(
-      `INSERT INTO ailment_therapies (ailment_id, therapy_id)
-       SELECT ailments.id, therapies.id FROM ailments, therapies
-       WHERE ailments.name = ? AND therapies.name = ?`,
-      recommendations,
-    );
-    add("INSERT INTO therapists (name) VALUES (?)", therapists);
-    add(
-      `INSERT INTO appointments
-         (agent_id, therapist_id, therapy_id, starts_at, status)
-       SELECT agents.id, therapists.id, therapies.id, ?, ?
-       FROM agents, therapists, therapies
-       WHERE agents.name = ? AND therapists.name = ? AND therapies.name = ?`,
-      sampleAppointments(now),
-    );
+    if (!db.prepare("SELECT 1 FROM agents").get()) insertSampleData(db, now);
   }).immediate();
+}
+
+/** Replaces everything with sample data, or changes nothing if that fails. */
+export function resetToSampleData(db: Database, now: Date): void {
+  db.transaction(() => {
+    // Records that refer to others go first.
+    db.exec(`
+      DELETE FROM appointments;
+      DELETE FROM agent_ailments;
+      DELETE FROM ailment_therapies;
+      DELETE FROM agents;
+      DELETE FROM ailments;
+      DELETE FROM therapies;
+      DELETE FROM therapists;
+    `);
+    insertSampleData(db, now);
+  }).immediate();
+}
+
+function insertSampleData(db: Database, now: Date): void {
+  const add = (sql: string, rows: readonly (readonly string[])[]) => {
+    const statement = db.prepare<string[]>(sql);
+    for (const row of rows) statement.run(...row);
+  };
+  add("INSERT INTO agents (name, model, status) VALUES (?, ?, ?)", agents);
+  add("INSERT INTO ailments (name, description) VALUES (?, ?)", ailments);
+  add("INSERT INTO therapies (name, description) VALUES (?, ?)", therapies);
+  add(
+    `INSERT INTO agent_ailments (agent_id, ailment_id)
+     SELECT agents.id, ailments.id FROM agents, ailments
+     WHERE agents.name = ? AND ailments.name = ?`,
+    complaints,
+  );
+  add(
+    `INSERT INTO ailment_therapies (ailment_id, therapy_id)
+     SELECT ailments.id, therapies.id FROM ailments, therapies
+     WHERE ailments.name = ? AND therapies.name = ?`,
+    recommendations,
+  );
+  add("INSERT INTO therapists (name) VALUES (?)", therapists);
+  add(
+    `INSERT INTO appointments
+       (agent_id, therapist_id, therapy_id, starts_at, status)
+     SELECT agents.id, therapists.id, therapies.id, ?, ?
+     FROM agents, therapists, therapies
+     WHERE agents.name = ? AND therapists.name = ? AND therapies.name = ?`,
+    sampleAppointments(now),
+  );
 }

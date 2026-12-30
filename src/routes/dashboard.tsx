@@ -4,87 +4,44 @@ import { listAgents } from "../db/agents.js";
 import { listAilments, listAilmentsForTherapy } from "../db/ailments.js";
 import {
   type Action,
-  type Appointment,
   changeAppointment,
   countAilmentsBeingTreated,
   findAppointment,
+  listClosedAppointments,
   listOpenAppointments,
   staffActions,
 } from "../db/appointments.js";
 import { listTherapies, listTherapiesForAilment } from "../db/therapies.js";
-import { formatDayAndTime } from "../format.js";
-import { StartTime, StatusName } from "../views/appointment.js";
+import {
+  AppointmentTable,
+  actionNames,
+} from "../views/appointment-table.js";
 import { Layout } from "../views/layout.js";
-import { ErrorMessage } from "../views/message.js";
+import { ErrorMessage, SuccessMessage } from "../views/message.js";
 import { RecordTable } from "../views/record-table.js";
+import { findSavedName, recordRoutes } from "./records.js";
 
-const actionNames: Record<Action, string> = {
-  confirm: "Confirm",
-  complete: "Complete",
-  cancel: "Cancel",
-};
+const mostPast = 20;
 
-type AppointmentRowProps = {
-  appointment: Appointment;
-  actions: Action[];
-};
-
-/** The roles keep the table's meaning when phones show each row as a card. */
-function AppointmentRow({ appointment, actions }: AppointmentRowProps) {
-  const { id, agentId, agent, therapy, therapist, startsAt, status } =
-    appointment;
-  return (
-    <tr role="row" id={`appointment-${id}`}>
-      <td role="cell" data-label="Time">
-        <StartTime startsAt={startsAt} />
-      </td>
-      <td role="cell" data-label="Agent">
-        <a href={`/agents/${agentId}`}>{agent}</a>
-      </td>
-      <td role="cell" data-label="Therapy">
-        {therapy}
-      </td>
-      <td role="cell" data-label="Therapist">
-        {therapist}
-      </td>
-      <td role="cell" data-label="Status">
-        <StatusName status={status} />
-      </td>
-      <td role="cell" class="actions">
-        {actions.map((action) => (
-          <form
-            method="post"
-            action={`/dashboard/appointments/${id}/${action}`}
-          >
-            <button
-              type="submit"
-              class={action === "cancel" ? "secondary outline" : undefined}
-              aria-label={`${actionNames[action]} ${agent}, ${formatDayAndTime(startsAt)}`}
-            >
-              {actionNames[action]}
-            </button>
-          </form>
-        ))}
-      </td>
-    </tr>
-  );
-}
-
-const columns = ["Time", "Agent", "Therapy", "Therapist", "Status", "Actions"];
-
-export function dashboardRoutes({ db, now }: Clinic) {
+export function dashboardRoutes(clinic: Clinic) {
+  const { db, now } = clinic;
   const routes = new Hono();
 
   function dashboardPage(c: Context, error?: string) {
     const agents = listAgents(db);
     const appointments = listOpenAppointments(db);
+    const past = listClosedAppointments(db, mostPast);
+    const savedName = findSavedName(clinic, c.req.query("saved"));
     const names = (items: { name: string }[]) =>
       items.map(({ name }) => name).join(", ");
 
     return c.html(
-      <Layout title="Dashboard" currentPath="/dashboard">
+      <Layout title="Dashboard" isError={!!error} currentPath="/dashboard">
         <h1>Dashboard</h1>
         {error && <ErrorMessage>{error}</ErrorMessage>}
+        {savedName && (
+          <SuccessMessage>{savedName} has been saved.</SuccessMessage>
+        )}
         <dl class="counts">
           <div>
             <dt>Agents</dt>
@@ -100,55 +57,63 @@ export function dashboardRoutes({ db, now }: Clinic) {
           </div>
         </dl>
 
-        <h2 id="open-appointments">Open appointments</h2>
-        {appointments.length === 0 ? (
-          <p>No open appointments yet.</p>
-        ) : (
-          <table
-            role="table"
-            class="appointments"
-            aria-labelledby="open-appointments"
-          >
-            <thead role="rowgroup">
-              <tr role="row">
-                {columns.map((column) => (
-                  <th role="columnheader" scope="col">
-                    {column}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody role="rowgroup">
-              {appointments.map((appointment) => (
-                <AppointmentRow
-                  appointment={appointment}
-                  actions={staffActions(appointment, now())}
-                />
-              ))}
-            </tbody>
-          </table>
-        )}
+        <section>
+          <h2 id="open-appointments">Open appointments</h2>
+          {appointments.length === 0 ? (
+            <p>No open appointments yet.</p>
+          ) : (
+            <AppointmentTable
+              labelledBy="open-appointments"
+              appointments={appointments}
+              actionsFor={(appointment) => staffActions(appointment, now())}
+            />
+          )}
+        </section>
+
+        <section>
+          <h2 id="past-appointments">Past appointments</h2>
+          {past.length === 0 ? (
+            <p>No past appointments yet.</p>
+          ) : (
+            <AppointmentTable
+              labelledBy="past-appointments"
+              appointments={past}
+            />
+          )}
+        </section>
 
         <RecordTable
           name="Agents"
-          columns={["Name", "Model", "Current status"]}
-          rows={agents.map(({ name, model, status }) => [name, model, status])}
+          path="/dashboard/agents"
+          one="an agent"
+          columns={["Model", "Current status"]}
+          rows={agents.map(({ id, name, model, status }) => ({
+            id,
+            name,
+            cells: [model, status],
+          }))}
         />
         <RecordTable
           name="Ailments"
-          columns={["Name", "Recommended therapies"]}
-          rows={listAilments(db).map(({ id, name }) => [
+          path="/dashboard/ailments"
+          one="an ailment"
+          columns={["Recommended therapies"]}
+          rows={listAilments(db).map(({ id, name }) => ({
+            id,
             name,
-            names(listTherapiesForAilment(db, id)),
-          ])}
+            cells: [names(listTherapiesForAilment(db, id))],
+          }))}
         />
         <RecordTable
           name="Therapies"
-          columns={["Name", "Recommended for"]}
-          rows={listTherapies(db).map(({ id, name }) => [
+          path="/dashboard/therapies"
+          one="a therapy"
+          columns={["Recommended for"]}
+          rows={listTherapies(db).map(({ id, name }) => ({
+            id,
             name,
-            names(listAilmentsForTherapy(db, id)),
-          ])}
+            cells: [names(listAilmentsForTherapy(db, id))],
+          }))}
         />
       </Layout>,
       error ? 409 : 200,
@@ -173,6 +138,8 @@ export function dashboardRoutes({ db, now }: Clinic) {
       return c.redirect("/dashboard", 303);
     },
   );
+
+  routes.route("/", recordRoutes(clinic));
 
   return routes;
 }

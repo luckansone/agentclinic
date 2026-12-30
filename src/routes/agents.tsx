@@ -18,8 +18,11 @@ export function agentRoutes(clinic: Clinic) {
     return c.html(
       <Layout title="Agents" currentPath={c.req.path}>
         <h1>Agents</h1>
-        <p>Meet the agents who visit the clinic. Choose one to book for it.</p>
-        {agents.length === 0 && <p>No agents yet.</p>}
+        <p>
+          {agents.length === 0
+            ? "No agents yet."
+            : "To book an appointment, first choose the agent it is for."}
+        </p>
         <div class="cards">
           {agents.map(({ id, name, model, status }) => (
             <article>

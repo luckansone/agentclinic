@@ -15,7 +15,10 @@ export function ailmentRoutes({ db }: Clinic) {
     return c.html(
       <Layout title="Ailments" currentPath={c.req.path}>
         <h1>Ailments</h1>
-        <p>What our agents come in with. None of it is their fault.</p>
+        <p>
+          What our agents come in with. None of it is their fault. To book an
+          appointment, <a href="/agents">choose an agent</a>.
+        </p>
         {ailments.length === 0 && <p>No ailments yet.</p>}
         <div class="cards">
           {ailments.map(({ id, name, description, therapies }) => (
