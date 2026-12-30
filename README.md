@@ -1,12 +1,7 @@
-# agentclinic
+# AgentClinic
 
-TypeScript project (Node.js 20.19+, ES modules).
+## Input from stakeholders
 
-| Command | What it does |
-| --- | --- |
-| `npm install` | Install dependencies |
-| `npm run dev` | Run `src/index.ts` and restart on changes |
-| `npm run typecheck` | Type-check source and tests |
-| `npm test` | Run the tests |
-| `npm run build` | Compile to `dist/` |
-| `npm start` | Run the compiled build |
+- Mary in engineering wants a reliable site with a popular stack based on TypeScript, giving agents and staff a dashboard for easy access.
+- Susan in product has a set of features about agents and their ailments, therapies, and booking appointments.
+- Steve in marketing wants an attractive site that works well with a modern browser.
