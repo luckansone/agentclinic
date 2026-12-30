@@ -2,7 +2,7 @@ import { clinicName } from "../clinic.js";
 import { Navigation } from "./navigation.js";
 
 type HeaderProps = {
-  currentPath: string;
+  currentPath?: string;
 };
 
 export function Header({ currentPath }: HeaderProps) {

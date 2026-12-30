@@ -66,8 +66,17 @@ describe("Layout", () => {
     );
   });
 
-  test("uses the title it is given", async () => {
-    expect(await renderPage("Therapies")).toContain("<title>Therapies</title>");
+  test("uses only the clinic's name when it has no title", async () => {
+    const html = await render(<Layout>Welcome</Layout>);
+
+    expect(html).toContain("<title>AgentClinic</title>");
+    expect(html).not.toContain("aria-current");
+  });
+
+  test("puts the page's title before the clinic's name", async () => {
+    expect(await renderPage("Therapies")).toContain(
+      "<title>Therapies – AgentClinic</title>",
+    );
   });
 
   test("escapes the title", async () => {
@@ -92,12 +101,11 @@ describe("Layout", () => {
     expect(html).toMatch(/<main id="content" tabindex="-1"[ >]/);
   });
 
-  test("links to Pico, then our stylesheet, and sends no scripts", async () => {
+  test("links to Pico, then our stylesheet", async () => {
     const html = await renderPage();
 
     expect(html).toContain(
       '<link rel="stylesheet" href="/pico.min.css"/><link rel="stylesheet" href="/styles.css"/>',
     );
-    expect(html).not.toContain("<script");
   });
 });

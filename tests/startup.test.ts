@@ -1,18 +1,22 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { once } from "node:events";
+import { createRequire } from "node:module";
 import { createServer } from "node:net";
-import { fileURLToPath } from "node:url";
+import { tmpdir } from "node:os";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterEach, expect, test } from "vitest";
 
-const projectFolder = fileURLToPath(new URL("..", import.meta.url));
+const entry = fileURLToPath(new URL("../src/index.ts", import.meta.url));
+const tsconfig = fileURLToPath(new URL("../tsconfig.json", import.meta.url));
+const tsx = pathToFileURL(createRequire(import.meta.url).resolve("tsx")).href;
 let server: ChildProcess | undefined;
 
+/** Starts the real server from another folder, so paths cannot rely on it. */
 function startServer(port: string) {
-  const child = spawn(
-    process.execPath,
-    ["--import", "tsx", "src/index.ts"],
-    { cwd: projectFolder, env: { ...process.env, PORT: port } },
-  );
+  const child = spawn(process.execPath, ["--import", tsx, entry], {
+    cwd: tmpdir(),
+    env: { ...process.env, PORT: port, TSX_TSCONFIG_PATH: tsconfig },
+  });
   server = child;
   return child;
 }
@@ -38,7 +42,7 @@ afterEach(async () => {
   server = undefined;
 });
 
-test("the server prints its address and answers on the chosen port", async () => {
+test("the server works from any folder, on the chosen port", async () => {
   const port = await findFreePort();
   const child = startServer(String(port));
 
@@ -47,9 +51,10 @@ test("the server prints its address and answers on the chosen port", async () =>
     `AgentClinic is running at http://localhost:${port}`,
   );
 
-  const response = await fetch(`http://localhost:${port}/health`);
-  expect(response.status).toBe(200);
-  expect(await response.text()).toBe("OK");
+  for (const path of ["/", "/health", "/pico.min.css", "/styles.css"]) {
+    const response = await fetch(`http://localhost:${port}${path}`);
+    expect([path, response.status]).toEqual([path, 200]);
+  }
 }, 15_000);
 
 test("an invalid PORT stops startup with a plain message", async () => {

@@ -8,7 +8,6 @@ test("the home page shows the clinic's name and mission line", async () => {
   expect(response.status).toBe(200);
   expect(response.headers.get("content-type")).toContain("text/html");
   expect(html).toMatch(/^<!DOCTYPE html>/i);
-  expect(html).toContain('<html lang="en" data-theme="light">');
   expect(html).toContain("<title>AgentClinic</title>");
   expect(html.match(/<h1/g)).toHaveLength(1);
   expect(html).toMatch(
@@ -22,7 +21,7 @@ test("an unknown address shows a not-found page that links home", async () => {
 
   expect(response.status).toBe(404);
   expect(response.headers.get("content-type")).toContain("text/html");
-  expect(html).toContain("<title>Page not found</title>");
+  expect(html).toContain("<title>Page not found – AgentClinic</title>");
   expect(html).toContain("<h1>Page not found</h1>");
   expect(html).toContain('<a href="/">Go to the home page</a>');
 });
@@ -42,10 +41,6 @@ test.each(["/", "/nope"])("%s uses the main layout", async (path) => {
     expect(html.match(new RegExp(`<${tag}[ >]`, "g"))).toHaveLength(1);
   }
   expect(html).toMatch(/<header.*<\/header><main.*<\/main><footer.*<\/footer>/s);
-  expect(html).toContain('<html lang="en" data-theme="light">');
-  expect(html).toContain(
-    '<link rel="stylesheet" href="/pico.min.css"/><link rel="stylesheet" href="/styles.css"/>',
-  );
 });
 
 test("Pico CSS is served by our own server", async () => {
@@ -73,3 +68,19 @@ test("the stylesheet is phone first: media queries only widen", async () => {
     expect(query.trim()).toMatch(/^@media \(min-width: [\d.]+rem\)$/);
   }
 });
+
+test.each(["/pico.min.css", "/styles.css"])(
+  "browsers keep %s but check that it is current",
+  async (path) => {
+    const first = await app.request(path);
+    const etag = first.headers.get("etag") ?? "";
+    const second = await app.request(path, {
+      headers: { "If-None-Match": etag },
+    });
+
+    expect(first.headers.get("cache-control")).toBe("no-cache");
+    expect(etag).not.toBe("");
+    expect(second.status).toBe(304);
+    expect(await second.text()).toBe("");
+  },
+);

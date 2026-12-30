@@ -15,6 +15,7 @@
   --color-on-teal: #fffdf9;
   --color-coral: #f08a72; /* Too light for text: markers and decoration only. */
   --color-border: #e3dccf;
+  --focus-color: var(--color-teal);
 
   --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --font-body: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -52,7 +53,6 @@ h4,
 h5,
 h6,
 .site-header .container > a {
-  --pico-font-family: var(--font-heading);
   font-family: var(--font-heading);
 }
 
@@ -64,11 +64,13 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--focus-color);
   outline-offset: 3px;
 }
 
 .site-header {
+  --focus-color: var(--color-on-teal);
+
   /* Links here sit on teal, whether plain, hovered or current. */
   --pico-primary: var(--color-on-teal);
   --pico-primary-hover: var(--color-on-teal);
@@ -110,17 +112,18 @@ body {
 
 .site-header nav a {
   margin: 0;
-  padding: 0;
-  border-bottom: 3px solid transparent;
+  padding: 0 0 3px; /* Room for the bar. */
   border-radius: 0;
 }
 
 .site-header nav a:hover {
-  border-bottom-color: currentColor;
+  padding-bottom: 0;
+  border-bottom: 3px solid currentColor;
 }
 
 .site-header nav a[aria-current="page"] {
-  border-bottom-color: var(--color-coral);
+  padding-bottom: 0;
+  border-bottom: 3px solid var(--color-coral);
   font-weight: 700;
 }
 
@@ -153,6 +156,11 @@ body {
   outline: none;
 }
 
+/* Tables and grids may use the full width, but long lines are hard to read. */
+.site-main :is(p, li) {
+  max-width: 65ch;
+}
+
 .site-footer {
   padding-block: 1rem;
   border-top: 1px solid var(--color-border);
@@ -172,12 +180,25 @@ body {
   }
 
   .site-header .container {
-    flex-direction: row;
+    flex-flow: row wrap;
+    column-gap: 2rem;
     align-items: center;
     justify-content: space-between;
   }
 
   .site-header .container > a {
     align-self: auto;
+  }
+}
+
+/* Browsers leave out the teal background, so light text would vanish. */
+@media print {
+  .site-header nav,
+  .skip-link {
+    display: none;
+  }
+
+  .site-header .container > a {
+    color: var(--color-teal);
   }
 }

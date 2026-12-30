@@ -3,7 +3,7 @@ import { sections } from "../sections.js";
 const links = [{ name: "Home", path: "/" }, ...sections];
 
 type NavigationProps = {
-  currentPath: string;
+  currentPath?: string;
 };
 
 export function Navigation({ currentPath }: NavigationProps) {
