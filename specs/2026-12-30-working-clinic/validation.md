@@ -35,15 +35,15 @@ Last checked on 2026-12-30 in headless Chrome 159, with a temporary database.
 
 ## 3. Checks by the project owner
 
-- [ ] **Look:** screenshots of the new pages, on a phone and a desktop, are approved.
-- [ ] **Safari:** a booking works from start to finish.
-- [ ] **Real phone:** a booking works from start to finish.
+- [x] **Look:** screenshots of the new pages, on a phone and a desktop, are approved.
+- [x] **Safari:** a booking works from start to finish.
+- [x] **Real phone:** a booking works from start to finish.
 
 ## 4. Ready to merge
 
 - [x] Nothing listed as out of scope has been added, and `better-sqlite3` is the only new runtime dependency.
 - [x] `specs/tech.md` and `README.md` match the code.
-- [ ] `phase-2-shared-layout` has passed its own [validation](../2026-12-30-shared-layout/validation.md), since this branch builds on it.
-- [ ] `CHANGELOG.md` includes this work.
-- [ ] Everything is committed, and the branch merges into `main` without conflicts.
-- [ ] Last of all, phases 2 to 5 are marked ✅ in `specs/roadmap.md`.
+- [x] `phase-2-shared-layout` has passed its own [validation](../2026-12-30-shared-layout/validation.md), since this branch builds on it.
+- [x] `CHANGELOG.md` includes this work.
+- [x] Everything is committed, and the branch merges into `main` without conflicts.
+- [x] Last of all, phases 2 to 5 are marked ✅ in `specs/roadmap.md`.

@@ -18,18 +18,18 @@ Mark it ✅ here last. See [Validation](tech.md#validation).
 - Single `/` route showing the clinic's name and mission line
 - Confirm TypeScript types work end-to-end
 
-## Phase 2 — Agents & Ailments
+## Phase 2 — Agents & Ailments ✅
 
 Built and merged in two parts.
 
-### Part 1: Shared layout
+### Part 1: Shared layout ✅
 
 - Server-side JSX layout component (header, nav, main, footer)
 - Basic CSS (custom properties, reset, typography)
 - All routes render inside the shared layout
 - Placeholder pages for the sections that are not built yet
 
-### Part 2: Agents and ailments
+### Part 2: Agents and ailments ✅
 
 Built together with phases 3 to 5: see the [working clinic](2026-12-30-working-clinic/requirements.md).
 
@@ -42,14 +42,14 @@ Built together with phases 3 to 5: see the [working clinic](2026-12-30-working-c
 - Link agents to one or more ailments
 - Replace the `/agents` and `/ailments` placeholders
 
-## Phase 3 — Therapies Catalog
+## Phase 3 — Therapies Catalog ✅
 
 - `therapies` table + seed data
 - `/therapies` list page
 - Map ailments → recommended therapies
 - Replace the `/therapies` placeholder
 
-## Phase 4 — Appointment Booking
+## Phase 4 — Appointment Booking ✅
 
 - `therapists` table with names only + seed data
 - `appointments` table (agent, therapist, therapy, datetime, status)
@@ -58,7 +58,7 @@ Built together with phases 3 to 5: see the [working clinic](2026-12-30-working-c
 - Basic validation and confirmation page
 - An agent's detail page lists its appointments, and an upcoming one can be cancelled
 
-## Phase 5 — Staff Dashboard
+## Phase 5 — Staff Dashboard ✅
 
 - `/dashboard` with summary counts: agents, open appointments, ailments in-flight
 - Table of upcoming appointments, where staff confirm, complete or cancel each one

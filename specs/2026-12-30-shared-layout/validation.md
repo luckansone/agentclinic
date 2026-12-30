@@ -51,14 +51,14 @@ Last checked on 2026-12-30 in Chrome 159 and the Claude desktop app's browser, u
 
 ## 4. Checks by the project owner
 
-- [ ] **Look:** screenshots of the home page and one section, on a phone and a desktop, are approved.
-- [ ] **Second browser:** the site looks and works the same in Safari on a Mac.
-- [ ] **Real phone:** every navigation link is easy to tap and read. With the phone on the same Wi-Fi as the Mac, run `npm start` and open `http://<the Mac's address>:3000` on the phone. `ipconfig getifaddr en0` usually shows the address. macOS may ask whether to allow incoming connections.
+- [x] **Look:** screenshots of the home page and one section, on a phone and a desktop, are approved.
+- [x] **Second browser:** the site looks and works the same in Safari on a Mac.
+- [x] **Real phone:** every navigation link is easy to tap and read. With the phone on the same Wi-Fi as the Mac, run `npm start` and open `http://<the Mac's address>:3000` on the phone. `ipconfig getifaddr en0` usually shows the address. macOS may ask whether to allow incoming connections.
 
 ## 5. Ready to merge
 
 - [x] Nothing listed as out of scope has been added, and `@picocss/pico` is the only new dependency.
 - [x] `specs/tech.md` matches the code.
-- [ ] `CHANGELOG.md` includes this phase.
-- [ ] Everything is committed on `phase-2-shared-layout`, and the branch merges into `main` without conflicts.
-- [ ] Last of all, phase 2, part 1 is marked ✅ in `specs/roadmap.md`.
+- [x] `CHANGELOG.md` includes this phase.
+- [x] Everything is committed on `phase-2-shared-layout`, and the branch merges into `main` without conflicts.
+- [x] Last of all, phase 2, part 1 is marked ✅ in `specs/roadmap.md`.

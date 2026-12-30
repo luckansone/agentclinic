@@ -2,7 +2,7 @@
 
 How to build what is in the [requirements](requirements.md), which are part 1 of phase 2. Do the groups in order. Each one starts with failing Vitest tests and ends with `npm run validate` passing.
 
-**Status:** groups 1 to 8 are built. The project owner's checks, `/changelog` and the roadmap mark in group 9 are still to do.
+**Status:** done. Every box in [validation.md](validation.md) is ticked.
 
 **Before starting:** run `nvm use`, so that the work is done on Node.js 26.
 
