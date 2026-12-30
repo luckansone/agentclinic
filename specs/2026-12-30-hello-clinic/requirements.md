@@ -4,11 +4,11 @@ Phase 1 of the [roadmap](../roadmap.md). See also the [plan](plan.md) and [valid
 
 ## Goal
 
-Opening `/` in a browser shows a page with the clinic's name, served by Hono on Node.js 26.
+Opening `/` in a browser shows a page with the clinic's name, served by Hono on Node.js 26. Every page shares one layout and stylesheet.
 
 ## Context
 
-- The project is a scaffold today: `src/index.ts` prints a startup message and exits. There is no web server.
+- Before this phase the project was only a scaffold: `src/index.ts` printed a startup message and exited. There was no web server.
 - [tech.md](../tech.md) chooses Node.js 26, Hono 5, `@hono/node-server` and Hono JSX. This phase puts them in place, and every later phase builds on them.
 - [mission.md](../mission.md) says humour lives in the content, while errors stay plain. The home page may smile; the 404 page does not.
 
@@ -24,6 +24,13 @@ Opening `/` in a browser shows a page with the clinic's name, served by Hono on 
 
 - Any unknown address returns status 404 and a complete HTML page.
 - The page title and `h1` are "Page not found", with a link back to `/`.
+
+### Main layout
+
+- Every HTML page uses one layout made of a header, a main area and a footer.
+- The header shows the clinic's name and links to `/`. The footer says that all data is made up.
+- Every page links to one stylesheet, `/styles.css`, which sets the colours, type and spacing. The colours are placeholders until phase 2.
+- Links show a visible outline when reached by keyboard, and text contrast is at least 4.5 to 1.
 
 ### Health check, `GET /health`
 
@@ -44,7 +51,7 @@ Opening `/` in a browser shows a page with the clinic's name, served by Hono on 
 
 ## Out of scope
 
-- Styling, shared header, navigation and footer: phase 2.
+- Navigation, and the clinic's final colours and type: phase 2.
 - The full home page copy: phase 3.
 - The database: phase 4.
 - Hosting, continuous integration and graceful shutdown: not planned yet.
@@ -57,8 +64,11 @@ Opening `/` in a browser shows a page with the clinic's name, served by Hono on 
 | The page includes the mission line | The page says what the place is, without starting on phase 3's copy. |
 | The 404 page is part of this phase | tech.md asks every phase to test what happens when input is wrong. |
 | The health check is included now | Chosen for this phase, although hosting is not planned yet. |
+| The layout and stylesheet are included now | Requested after the first six task groups were finished. Phase 2 builds on them. |
+| The stylesheet is a static file that pages link to | Node.js cannot import a CSS file as a bundler does, and the project has no bundler. Hono serves the file from `public/`. |
+| The `public/` folder is found relative to the code | The stylesheet then loads whichever folder the server is started from. |
 | A bad `PORT` stops startup | Falling back to 3000 would hide the mistake. |
-| The project owner installs Node.js 26 | Only versions 16 to 22 were installed on the development machine when this was written. |
+| Node.js 26 is installed with nvm | The development machine had only versions 16 to 22. Version 26.15.1 was installed and used for validation. |
 
 ## Constraints
 

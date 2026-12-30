@@ -40,9 +40,15 @@ Run these after `npm run build`.
 - [x] Both pages are readable at phone width without zooming or sideways scrolling.
 - [x] The browser console shows no errors from the page. A missing `favicon.ico` is acceptable in this phase.
 
-The pages will look plain. That is expected, since styling is phase 2.
+## 4. Layout and stylesheet
 
-## 4. Ready to merge
+- [x] The tests cover the header, main and footer on both pages, and the stylesheet.
+- [x] `/styles.css` is served by the built server, even when it is started from another folder.
+- [x] Both pages show the header, main area and footer with the stylesheet applied, on a phone and a desktop.
+- [x] The header link leads to the home page and shows a visible focus outline when reached by keyboard.
+- [x] Text contrast is at least 4.5 to 1.
+
+## 5. Ready to merge
 
 - [x] Nothing listed as out of scope has been added.
 - [x] The only new runtime dependencies are `hono` and `@hono/node-server`.
