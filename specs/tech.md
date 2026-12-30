@@ -10,7 +10,7 @@ AgentClinic is one server-side TypeScript application. The server handles reques
 | Language | TypeScript, strict, ES modules | Already set up |
 | Web framework | Hono 5 with `@hono/node-server` | See below |
 | Pages | Hono JSX, rendered on the server | Typed components without a browser framework |
-| Styling | One hand-written CSS file using custom properties | No build step; modern browsers cover what we need |
+| Styling | One hand-written CSS file using custom properties, served from `public/` | No build step; modern browsers cover what we need |
 | Database | SQLite through `better-sqlite3` | One file, no database server to run |
 | Tests | Vitest | Already set up |
 | Development | `tsx watch` | Already set up |
@@ -32,8 +32,10 @@ This is the target. Folders appear when a phase first needs them.
 src/
   index.ts       starts the server
   app.tsx        creates the Hono app and connects the routes
+  clinic.ts      the clinic's name, shared by all pages
+  port.ts        reads and checks the PORT setting
   routes/        one file per area: agents, ailments, therapies, appointments, dashboard
-  views/         layout and shared page components
+  views/         layout, header, main, footer and other shared page components
   db/            connection, migrations, sample data and queries
 public/          stylesheet and images
 tests/           Vitest tests
@@ -67,11 +69,3 @@ An appointment is `requested`, `confirmed`, `completed` or `cancelled`. Times ar
 ## Access in the first version
 
 A switch in the header chooses agent or staff, and which agent. The choice is kept in a cookie. This is a convenience, not security: anyone can choose any role. Real sign-in must come before the site goes online for real users.
-
-## Changes needed to the current scaffold
-
-These belong to phase 1 of the [roadmap](roadmap.md).
-
-- Move from Node.js 20 to 26. Node.js 20 stopped receiving updates in April 2026, and Hono 5 needs 22.12 or later.
-- Turn on JSX in `tsconfig.json`, using Hono's JSX runtime.
-- Replace the placeholder startup message with the web server.
