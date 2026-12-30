@@ -10,7 +10,7 @@ AgentClinic is one server-side TypeScript application. The server handles reques
 | Language | TypeScript, strict, ES modules | Already set up |
 | Web framework | Hono 5 with `@hono/node-server` | See below |
 | Pages | Hono JSX, rendered on the server | Typed components without a browser framework |
-| Styling | One hand-written, responsive CSS file using custom properties, served from `public/` | No build step; modern browsers cover what we need. See [Responsive design](#responsive-design) |
+| Styling | Pico CSS 2, adjusted by one stylesheet of our own in `public/` | See [Why Pico CSS](#why-pico-css) and [Responsive design](#responsive-design) |
 | Database | SQLite through `better-sqlite3` | One file, no database server to run |
 | Tests and validation | Vitest | Already set up; see [Validation](#validation) |
 | Development | `tsx watch` | Already set up |
@@ -23,6 +23,14 @@ AgentClinic is one server-side TypeScript application. The server handles reques
 - Tests can call the app directly, without starting a server.
 
 Express is used even more, but it needs separate packages for types and templates. Next.js is popular too, but brings React and browser-side code that these pages do not need.
+
+## Why Pico CSS
+
+- It styles plain semantic HTML, so pages need few classes and stay accessible.
+- It covers forms, buttons, tables and navigation, which booking and the dashboard need.
+- It is one CSS file with no build step, no browser JavaScript and no dependencies of its own.
+
+It is installed from npm as `@picocss/pico` and sent by our own server, never from another site. Our stylesheet loads after it and sets the clinic's look through Pico's `--pico-*` custom properties. Before writing a new rule, check whether Pico already covers it.
 
 ## Structure
 
@@ -37,7 +45,7 @@ src/
   routes/        one file per area: agents, ailments, therapies, appointments, dashboard
   views/         layout, header, main, footer and other shared page components
   db/            connection, migrations, sample data and queries
-public/          stylesheet and images
+public/          our own stylesheet and images
 tests/           Vitest tests
 specs/           this constitution
 ```
@@ -71,9 +79,9 @@ An appointment is `requested`, `confirmed`, `completed` or `cancelled`. Times ar
 
 Every page works from 320 px wide upward, with the same content and features at every width.
 
-- **Phone first.** Base styles suit the narrowest screen. Media queries only use `min-width`, in `rem`, to add to them.
-- **One shared breakpoint so far:** `48rem` (768 px), for tablets and wider. Add another only when the content needs it.
-- **Fluid sizes.** Use relative units, `clamp()`, flexbox and grid instead of fixed widths. Text stops widening at `--page-width`.
+- **Phone first.** Base styles suit the narrowest screen. Media queries in our stylesheet only use `min-width`, in `rem`, to add to them.
+- **One breakpoint of our own so far:** `48rem` (768 px), for tablets and wider, which is also one of Pico's. Add another only when the content needs it.
+- **Fluid sizes.** Use relative units, `clamp()`, flexbox and grid instead of fixed widths. Pico's `container` class limits the page width.
 - **No sideways scrolling of the page.** Long words wrap and images shrink to fit. A wide table may scroll inside its own container.
 - **Touch targets** for buttons, form fields and navigation links are at least 44 px high. Links inside a sentence are exempt.
 - **Nothing depends on hover,** since touch screens do not have it.
