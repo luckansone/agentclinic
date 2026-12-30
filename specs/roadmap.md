@@ -66,14 +66,16 @@ Built together with phases 3 to 5: see the [working clinic](2026-12-30-working-c
 - Replace the `/dashboard` placeholder
 - Mary's dashboard is now real
 
-## Phase 6 — Polish & Accessibility
+## Phase 6 — Polish & Accessibility ✅
+
+Built together with phase 7, record editing, past appointments and a reset command: see the [MVP](2026-12-30-mvp/requirements.md).
 
 - Responsive layout audit across all pages (mobile-first foundation established in Phase 1; Phase 6 ensures every new page and component follows the pattern)
 - Semantic HTML audit
 - Keyboard navigation and focus styles audit
 - A short introduction on the home page, leading visitors to the agents, ailments and therapies
 
-## Phase 7 — Hardening
+## Phase 7 — Hardening ✅
 
 - Error page for 500 (the 404 page was built in Phase 1)
 - Audit of input validation on all forms (each form is validated in the phase that builds it)
